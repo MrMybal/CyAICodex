@@ -1,50 +1,47 @@
 # CyInstaller integration
 
-CyAICodex 0.10.0 delegates updates to CyInstaller 0.1.0, protocol 1. The permanent identity is `mrmybal.cyaicodex`. The public trust key is in `cyinstaller.json`; retain that identity and key for subsequent releases. Never put a private signing key in this checkout or payload.
+CyAICodex 0.10.0 delegates installation and updates to the corrected native CyInstaller 0.1.1 engines, protocol 1. The permanent identity is `mrmybal.cyaicodex`. The manifest uses exactly `"signing": {"mode": "github"}`. Releases are verified through the public distribution repository and SHA-256 hashes. No publisher key, private key, signature file or signing option is used.
 
-## Build and sign locally
+<a id="build-and-sign-locally"></a>
 
-Use a trusted compiled Windows x64 engine with its matching `cyinstall-ui.exe` alongside it. The application bundles Python and the required runtime DLLs; no separate Python, Node.js or VC runtime download is needed by this manifest. Node.js is a documentation build dependency only.
+## Package existing binaries locally
+
+Use a trusted native CLI with its matching UI beside it. The application bundles Python and its required runtime libraries; Node.js is only needed to rebuild documentation. Do not use the old `Build-Installer.ps1`/`.sh` wrappers for this regeneration: those wrappers target engine 0.1.0 and signed metadata. Call the corrected engine directly.
 
 ```powershell
-# First release: creates dist/releases/v0.10.0, which must not already contain a release.
-.\Build-Installer.ps1 -EnginePath 'C:\tools\CyInstaller' `
-  -SigningKey 'C:\private\CyAICodex\publisher.key'
-
-# After advancing the app, PE resource, documentation and changelog versions:
-.\Build-Installer.ps1 -EnginePath 'C:\tools\CyInstaller' `
-  -SigningKey 'C:\private\CyAICodex\publisher.key' `
-  -Previous 'C:\release-archive\v0.10.0\update.json'
+& 'D:\_Project\CyInstaller\build\linux-formats-windows-bin\cyinstall.exe' manifest validate .cyinstaller/cyinstaller.json
+& 'D:\_Project\CyInstaller\build\linux-formats-windows-bin\cyinstall.exe' release --manifest .cyinstaller/cyinstaller.json --changelog CHANGELOG.md --app-dir C:\release-work\app-win --version 0.10.0 --out C:\release-work\win-release
 ```
 
-`-EnginePath` also accepts the CLI executable itself. Environment defaults are `CYINSTALLER_ENGINE_DIR` and `CYINSTALLER_SIGNING_KEY_PATH`. Without a key argument/environment value, the script uses `%LOCALAPPDATA%\CyAICodex\signing\cyinstaller\publisher.key`. Back up this key outside the repository. `-SkipAppBuild` reuses an already complete `dist/CyAICodex`; `-Output` selects a new release directory. The engine validates the matching key, manifest, version and previous release.
+<a id="linux-builds"></a>
 
-Publish **every** generated file together to `MrMybal/CyAICodex`: offline setup, web setup, application ZIP, engine ZIP, `cyinstaller.json`, `update.json`, `update.json.sig` and `SHA256SUMS.txt`. Keep previous signed `update.json` for the next `--previous` build. The first release has no CyInstaller predecessor; do not pass the old Inno release as `--previous`. Publisher signatures authenticate update metadata and payloads; the generated Windows EXEs are not Authenticode-signed.
-
-Runtime GitHub access is anonymous. Private publisher credentials are used only outside the application for source/release administration. Web setup and online checks require the complete application release to be publicly readable.
-
-## Linux builds
-
-Build natively on Ubuntu 22.04 x64 for compatibility with the tested Ubuntu 24.04 runtime. Install Python 3.10+, its venv/dev packages, build-essential, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0 and gir1.2-ayatanaappindicator3-0. A desktop needs `xdg-open`, a browser and a notification area; Secret Service is needed for saved API keys. The installed executable bundles Python. Node.js is only needed when regenerating the manual.
+In the existing Linux WSL distribution, use the native engine and the existing Linux application files:
 
 ```sh
-./Build-App.sh
-CYINSTALLER_ENGINE_DIR=/opt/trusted-cyinstaller/bin \
-CYINSTALLER_SIGNING_KEY_PATH=/private/publisher.key \
-SKIP_APP_BUILD=1 ./Build-Installer.sh
+~/cyi-verify/bin/cyinstall release --manifest .cyinstaller/cyinstaller.json --changelog CHANGELOG.md --app-dir /tmp/cyaicodex-release/app-linux --version 0.10.0 --out /tmp/cyaicodex-release/linux-release
 ```
 
-Use the matching trusted native engine CLI/UI pair, version 0.1.0 / protocol 1, with the [Linux startup recovery patch](patches/README.md) applied before compilation. The bundled Linux engine uses this correction; do not replace it with the stock 0.1.0 UI. `RELEASE_OUTPUT` selects a fresh output directory; `PREVIOUS_RELEASE` is the preceding signed update.json. Keep the key outside the checkout. The build limits GTK resources to the required runtime and EN/FR translations, and materializes internal library aliases because CyInstaller only accepts regular-file ZIP payloads. `_hooks/finish-install-{os}.cmd` is selected by the engine: Windows batch on Windows, executable POSIX shell on Linux.
+<a id="repackage-validated-binaries"></a>
 
-For native acceptance, use `python tools/verify_cyinstaller.py --first <release-directory> --next <compiled-next-release-directory> --work test-results/<new-directory>`. On Linux, run it in an unlocked Secret Service session; graphical checks need X11 and a tray host (`PYSTRAY_BACKEND=xorg` was tested with trayer). The optional `tools/verify_linux_desktop.py` needs Playwright/Chromium, Pillow, httpx and xdotool. It uses a fixture at the desktop-opener boundary and renders the installed reader from file:// separately.
+For this regeneration, extract each original platform ZIP without changing its application files. Remove its `_hooks/` input folder: the engine copies hooks from `.cyinstaller/hooks/`. Preserve the original release as `dist/releases/v0.10.0.ancien`. Keep the application version and tag; do not pass `--previous`, because this is the first published application version. For later higher application versions, provide the preceding compatible update manifest through `--previous`.
 
-When publishing both platforms, combine their assets with the engine's `release-manifest` command and sign that single update.json. Do not overwrite one platform's metadata with the other's. Recreate SHA256SUMS.txt after signing. The publisher key and application identity stay the same on both platforms.
+Combine both platform asset sets, retaining their identical shared `cyinstaller.json`. Run `release-manifest --manifest .cyinstaller/cyinstaller.json --changelog CHANGELOG.md --version 0.10.0 --assets <combined-release-folder>` and regenerate `SHA256SUMS.txt` over every other file. Do not sign the metadata. Publish all 11 generated assets: two application ZIPs, two engine ZIPs, two offline setups, two web setups, `cyinstaller.json`, `update.json` and `SHA256SUMS.txt`. There is no `update.json.sig` in github mode.
+
+Runtime GitHub access is anonymous. Publisher account credentials remain outside the application and are used only for repository/release administration. Online setup and update checks require publicly readable release assets. Windows EXEs are not Authenticode-signed. SHA-256 checks do not constitute a publisher signature.
+
+## Native checks and existing installations
+
+Set both `CYI_SANDBOX` and `CYI_RELEASES_DIR` to temporary roots. The provider contains `MrMybal/CyAICodex/v0.10.0/` copied from the complete new release. Use each installed `_cyinstall/cyinstall` CLI for `verify`, `check`, `repair` and `uninstall`; never create or edit receipts manually.
+
+A healthy repeated `--silent` setup returns 18. A damaged same-version installation is repaired with code 0. Test retained unrelated files through supported uninstall/reinstall. An original installation whose receipt pins the former Ed25519 policy cannot silently acquire github trust: record the actual old-engine check/repair and new-setup results without rewriting its trust. Preserve its data and use a supported, backed-up uninstall/reinstall when this transition is required. The accepted step-6b results are recorded in `VALIDATION.md`.
+
+The 0.1.1 engines are built from CyInstaller main at or after commit `6579b5d`. No GitHub Actions workflow is used. The current application/runtime/reader files are reused unchanged; only engine binaries, setup packaging and release metadata change.
 
 ## First transition from Inno Setup (Windows)
 
 Use the offline setup manually from a trusted distribution channel. The previous updater's GitHub checksum alone cannot establish publisher trust for an automatic bootstrap. Never manufacture `_cyinstall` or receipt files.
 
-The default program directory is `%LOCALAPPDATA%\Programs\CyAICodex` on Windows and `~/.local/opt/CyAICodex` on Linux. `install.allow_custom_dir` stays true: any suitable directory can be selected with the required permissions. The parent location, permanent ID, publisher key, scope and user-data paths are unchanged. Shortcuts and uninstall labels use `app.name` (`CyAICodex`). Only per-user installation is supported.
+The default program directory is `%LOCALAPPDATA%\Programs\CyAICodex` on Windows and `~/.local/opt/CyAICodex` on Linux. `install.allow_custom_dir` stays true: any suitable directory can be selected with the required permissions. The parent location, permanent ID, publisher, scope and user-data paths are unchanged. Shortcuts and uninstall labels use `app.name` (`CyAICodex`). Only per-user installation is supported.
 
 A first installation refuses a nonempty target **before** legacy actions. If an old installer owns the intended destination, stop its processes, back up its data outside both program folders, run its trusted uninstaller with data retention, and verify that the canonical target is available before setup. Do not add a suffix to bypass the check.
 
@@ -70,21 +67,17 @@ The post-install/update hook backs up an existing SQLite database and initialize
 .\.venv\Scripts\python.exe -m pytest -q
 node .CyDocBuild/build.mjs --check
 
-# Two complete REAL app releases with different compiled versions, same id/key,
+# Two complete REAL app releases with different compiled versions, same identity and verification mode,
 # and --previous on the second. Use a NEW work directory each run.
 .\.venv\Scripts\python.exe tools/verify_cyinstaller.py `
   --first dist/releases/v0.10.0 --next C:\release-archive\v0.10.1 `
   --work test-results/cyinstaller-acceptance --window
 ```
 
-The opt-in Windows acceptance uses `CYI_SANDBOX` and the engine's local signed-release provider `CYI_RELEASES_DIR`. It checks offline setup, occupied targets, a realistic retained library, the installed adapter, signature/payload rejection, offline results, normal close/relaunch, startup confirmation, rollback and default uninstall. `--window` pauses for a real **Later** interaction; create the indicated `continue` file only after observing that result. No receipt is fabricated. Logs and private test fixtures remain under ignored `test-results/`.
+The historical opt-in Windows acceptance uses `CYI_SANDBOX` and the engine's local release provider `CYI_RELEASES_DIR`. It checks offline setup, occupied targets, a realistic retained library, the installed adapter, signature/payload rejection, offline results, normal close/relaunch, startup confirmation, rollback and default uninstall. `--window` pauses for a real **Later** interaction; create the indicated `continue` file only after observing that result. No receipt is fabricated. Logs and private test fixtures remain under ignored `test-results/`.
 
 ## Release automation status
 
-Generation is local, not dependent on a broken example workflow. At integration time, the private `MrMybal/CyInstaller` repository had neither a `v0.1.0` engine release nor a `v1` reusable-workflow tag. Do not activate those references until their existence and download access are verified. A template is kept here as `release-workflow.example.yml`, outside `.github/workflows`. Cross-repository private engine downloads need a publisher-only access mechanism; never ship it in the application. GitHub-hosted online update/web setup acceptance follows publication of the complete signed application release.
+Packaging and publication are local. Source pushes use `[skip ci]`; no Actions workflow is invoked. Replacing mutable release assets does not move the existing application tag. Re-read GitHub metadata after upload and independently download every public asset to compare its size and SHA-256 with the local release and `SHA256SUMS.txt`. An immutable release must be reported, never deleted to bypass immutability.
 
-## Repackage validated binaries
-
-For a manifest/documentation-only correction, keep the application version and compiled executable/runtime bytes. Use `Build-Installer.ps1 -SkipAppBuild -Output <fresh-directory>` or `SKIP_APP_BUILD=1 RELEASE_OUTPUT=<fresh-directory> ./Build-Installer.sh` with the validated application folder and matching existing engine. The Linux script accepts system Python for reading version metadata when reusing a payload; a build virtual environment is required only for compilation. Regenerate affected ZIP payloads, offline/web setups, the merged update manifest, publisher signature and checksums together. Replace the previous release set only after isolated default/custom-location installation, startup, update and uninstall validation.
-
-Reference: CyInstaller main `d0d6ae28e4cbcf3139e97bcb7a42d1e33fa17e79`, `AGENTS.md` and `Documentation/DocData/guides/CYINSTALLER-INTEGRATION.fr.md`. Packaging remains local; source pushes use `[skip ci]` to avoid the documentation workflow.
+Reference: CyInstaller main `6026757a0f239acae66dffa23233177b0d38a8c7`, `AGENTS.md` and `Documentation/DocData/guides/CYINSTALLER-INTEGRATION.fr.md`.

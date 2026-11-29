@@ -55,7 +55,7 @@ Une connexion projet peut inclure ce projet, son type et les ressources globales
 - **Accès MCP par portée** : ressources publiées uniquement, connexions nommées, jetons révocables et droits d’écriture propres à chaque connexion.
 - **Références visuelles** : originaux préservés, aperçus et consignes d’utilisation avec versions ; une variante d’image est une nouvelle ressource.
 - **Assistant intégré** : clients locaux, serveurs de modèles locaux et fournisseurs API ; transformez une réponse relue en brouillon de Skill avant de l’enregistrer.
-- **Intégration Windows** : commandes dans la zone de notification, démarrage facultatif à l’ouverture de session et mises à jour CyInstaller signées depuis les releases GitHub.
+- **Intégration Windows** : commandes dans la zone de notification, démarrage facultatif à l’ouverture de session et mises à jour CyInstaller vérifiées via les releases publiques GitHub.
 - **Anglais et français** : anglais par défaut, préférence de langue conservée et manuel CyDoc illustré avec recherche, thèmes, F1 et aide contextuelle.
 
 Le [manuel complet](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/welcome) couvre installation, fournisseurs, droits, sauvegardes et API MCP publique. Le même lecteur est installé dans `Documentation/Documentation.html` avec son dossier `DocData/` ; sa lecture ne nécessite ni serveur ni Internet.
@@ -72,7 +72,7 @@ Le paquet natif x64 et l’installateur CyInstaller `.run` ont été testés sur
 
 Le programme s’installe dans `~/.local/opt/CyAICodex` et la bibliothèque utilise `$XDG_DATA_HOME/CyAICodex/data` (normalement `~/.local/share/CyAICodex/data`). Les clés utilisent le trousseau Secret Service déverrouillé. L’icône X11 nécessite une zone de notification compatible ; `--headless --no-open` fonctionne sans bureau. Wayland, les autres distributions et ARM ne sont pas validés. Voir le [manuel Linux](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/linux), les [commandes de compilation](.cyinstaller/README.md#linux-builds) et le [rapport de validation](.cyinstaller/VALIDATION.md).
 
-Avec le moteur CyInstaller 0.1.0 fourni sous Linux, utilisez un chemin sans caractères accentués ; les emplacements personnalisés avec espaces sont pris en charge. Les mises à jour conservent le dossier des installations existantes.
+Avec un ancien moteur CyInstaller 0.1.0 sous Linux, utilisez un chemin sans caractères accentués ; les emplacements personnalisés avec espaces sont pris en charge. Les mises à jour conservent le dossier des installations existantes.
 
 ### Version Windows publiée
 
@@ -90,7 +90,9 @@ Fermer le navigateur laisse le serveur actif. Le menu de l’icône permet de le
 
 Votre bibliothèque installée se trouve dans `%LOCALAPPDATA%\CyAICodex\data` et reste conservée après désinstallation. Pour une sauvegarde complète, arrêtez l’application et copiez tout ce dossier ; l’export JSON contient uniquement les Skills et leur classement. La [sauvegarde et restauration](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/backup) explique aussi le chiffrement lié au compte Windows et la migration d’une version portable.
 
-**Paramètres > Mises à jour** vérifie les releases GitHub automatiquement si l’option est active ; l’installation reste une action distincte. À partir de la 0.10.0, CyInstaller utilise les releases publiques signées, sans identifiants Git ni jeton utilisateur. Pour le premier basculement, sauvegardez la bibliothèque, désinstallez l’ancien programme s’il occupe la cible, puis lancez le setup hors ligne de confiance. Une installation gérée garde son dossier enregistré ; le [changement d’emplacement pris en charge](.CyDocBuild/manual/fr/updates.md) passe par une désinstallation/réinstallation avec conservation des données. Les requêtes de l’assistant transmettent conversation et références sélectionnées au fournisseur choisi. La page [droits et confidentialité](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/permissions) détaille ces réglages.
+**Paramètres > Mises à jour** vérifie les releases GitHub automatiquement si l’option est active ; l’installation reste une action distincte. Les paquets actuels de la 0.10.0 utilisent le mode de vérification `github` de CyInstaller : releases publiques GitHub et contrôles SHA-256, sans clé de signature d’éditeur, identifiants Git ni jeton utilisateur. Pour le premier basculement, sauvegardez la bibliothèque, désinstallez l’ancien programme s’il occupe la cible, puis lancez le setup hors ligne de confiance. Une installation gérée garde son dossier enregistré ; le [changement d’emplacement pris en charge](.CyDocBuild/manual/fr/updates.md) passe par une désinstallation/réinstallation avec conservation des données. Les requêtes de l’assistant transmettent conversation et références sélectionnées au fournisseur choisi. La page [droits et confidentialité](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/permissions) détaille ces réglages.
+
+Une ancienne installation 0.10.0 qui réclame `update.json.sig` conserve sa politique de vérification précédente. Sauvegardez la bibliothèque, utilisez la désinstallation prise en charge en conservant les données, puis installez le setup corrigé ; relancer un setup de même version sur une installation saine ne change pas cette politique.
 
 ## Skill Agent pour Codex et Claude
 
@@ -103,7 +105,7 @@ Depuis les sources, lancez `pwsh -File .\integrations\skills\Install-Skill.ps1 -
 <details>
 <summary>Compiler ou lancer depuis les sources</summary>
 
-Utilisez **Windows x64, Python 3.11+, Node.js 22+ et npm**. Git récupère les sources. Un moteur CyInstaller 0.1.0 de confiance et une clé de signature hors dépôt sont nécessaires pour produire l’installateur. Les dépendances Python sont figées dans [requirements.lock.txt](requirements.lock.txt) ; celles de la documentation dans [.CyDocBuild/package-lock.json](.CyDocBuild/package-lock.json).
+Utilisez **Windows x64, Python 3.11+, Node.js 22+ et npm**. Git récupère les sources. Un moteur CyInstaller 0.1.1 de confiance et son interface correspondante sont nécessaires pour produire l’installateur. Le manifeste utilise `signing.mode: github` ; aucune clé de signature n’est nécessaire. Les dépendances Python sont figées dans [requirements.lock.txt](requirements.lock.txt) ; celles de la documentation dans [.CyDocBuild/package-lock.json](.CyDocBuild/package-lock.json).
 
 ```powershell
 git clone https://github.com/MrMybal/CyAICodex.git
@@ -120,10 +122,10 @@ Pour l’exécutable et l’installateur Windows :
 
 ```powershell
 .\Build-App.ps1
-.\Build-Installer.ps1 -EnginePath 'C:\tools\CyInstaller' -SigningKey 'C:\private\CyAICodex\publisher.key'
+& 'C:\tools\CyInstaller\cyinstall.exe' release --manifest .cyinstaller/cyinstaller.json --changelog CHANGELOG.md --app-dir dist/CyAICodex --version 0.10.0 --out dist/releases/v0.10.0
 ```
 
-`Build-Installer.ps1` lance aussi le build applicatif ; `-SkipAppBuild` le réutilise. Les paquets signés sont produits dans `dist/releases/v0.10.0/`. Fournissez `-Previous chemin/update.json` pour les releases suivantes. Voir le [guide d’intégration et de génération](.cyinstaller/README.md).
+La commande directe `release` empaquette un dossier applicatif existant sans compilation. Utilisez une sortie neuve et le couple CLI/interface 0.1.1 de confiance. La première release omet `--previous` ; les versions suivantes fournissent `--previous chemin/update.json`. Publiez les deux plateformes ensemble avec `update.json` fusionné et `SHA256SUMS.txt` ; le mode github ne produit pas de `update.json.sig`. Voir le [guide d’intégration et de génération](.cyinstaller/README.md).
 
 La génération documentaire active uniquement le module image de CyDoc ; les schémas sont compilés en SVG et Three.js n’est pas installé. Les [instructions de génération documentaire](.CyDocBuild/README.md) décrivent régénération et traductions. Les clients CLI et modèles locaux s’installent séparément ; ils ne sont pas inclus dans CyAICodex. [Install-Clients.ps1](Install-Clients.ps1) permet d’installer les versions figées de Claude Code et OpenCode via npm.
 
@@ -156,7 +158,7 @@ CyAICodex utilise la [GNU Affero General Public License, version 3 uniquement](L
 | [PrismJS 1.30.0](https://github.com/PrismJS/prism) | [MIT](https://github.com/PrismJS/prism/blob/v1.30.0/LICENSE) | Coloration du code lors de la génération. |
 | [esbuild 0.25.12](https://github.com/evanw/esbuild) | [MIT](https://github.com/evanw/esbuild/blob/v0.25.12/LICENSE.md) | Assemblage des scripts documentaires lors du build. |
 | [PyInstaller 6.22.3](https://github.com/pyinstaller/pyinstaller) | [GPL-2.0-or-later et exception du lanceur](https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt) | Outil de packaging Windows et lanceur distribué. |
-| [CyInstaller 0.1.0](https://github.com/MrMybal/CyInstaller) | [MIT et notices](packaging/licenses/CyInstaller) | Installateur et moteur de mise à jour signée embarqués. |
+| [CyInstaller 0.1.1](https://github.com/MrMybal/CyInstaller) | [MIT et notices](packaging/licenses/CyInstaller) | Installateur et moteur de vérification des releases GitHub embarqués. |
 | [pytest 9.1.1](https://github.com/pytest-dev/pytest) | [MIT](https://github.com/pytest-dev/pytest/blob/9.1.1/LICENSE) | Tests de développement, exclus de l’application distribuée. |
 
 Ce tableau présente les composants principaux, pas toutes les dépendances transitives. Conservez les notices complètes des licences et composants fournies avec les dépendances et la distribution ; la licence MIT de CyDoc ne remplace pas l’AGPL de CyAICodex. Les clients IA externes et services fournisseurs ont des conditions distinctes.

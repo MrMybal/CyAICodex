@@ -231,7 +231,7 @@
     "confirm_attempts": 3
   },
   "signing": {
-    "publisher_key": "ed25519:hSpN3bTpXzvZrdOSMatwbw/f56XADIwXs2k7PohbWyQ="
+    "mode": "github"
   },
   "option_pages": [
     {
