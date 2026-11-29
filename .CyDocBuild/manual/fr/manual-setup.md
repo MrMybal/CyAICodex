@@ -4,11 +4,13 @@ title: Configurer un autre client MCP
 description: Configurer un autre client MCP et obtenir une aide adaptée à ce client.
 section: Connexions
 order: 8
-revision: 3
-sourceRevision: 3
+revision: 4
+sourceRevision: 4
 parent: mcp
+kind: guide
+previous: permissions
+next: example-workflow
 ---
-
 
 ## Utiliser une configuration client générée {#content}
 

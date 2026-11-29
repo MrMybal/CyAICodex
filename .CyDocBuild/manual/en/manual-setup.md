@@ -4,10 +4,12 @@ title: Configure another MCP client
 description: Configure another MCP client and obtain client-specific setup help.
 section: Connections
 order: 8
-revision: 3
+revision: 4
 parent: mcp
+kind: guide
+previous: permissions
+next: example-workflow
 ---
-
 
 ## Use a generated client configuration {#content}
 

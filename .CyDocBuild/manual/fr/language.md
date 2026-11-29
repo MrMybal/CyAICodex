@@ -4,11 +4,13 @@ title: Langue, clavier et impression
 description: Choisir la langue et utiliser la recherche, le clavier et les outils de lecture.
 section: Bien démarrer
 order: 13
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
 parent: welcome
+kind: guide
+previous: welcome
+next: quick-start
 ---
-
 
 ## Choisir la langue de l’interface {#content}
 
@@ -23,8 +25,12 @@ Dans le manuel autonome, le sélecteur EN / FR change cette vue uniquement, pas 
 
 ## Trouver et lire un chapitre {#reader}
 
-- Utilisez la recherche dans l’en-tête ou **Ctrl+K**. Elle couvre ce manuel dans la langue sélectionnée. Choisissez un résultat pour ouvrir son chapitre.
-- Dépliez une rubrique dans la barre latérale pour afficher ses sous-pages. Survolez un titre ou placez-y le focus pour lire son nom complet et sa description.
-- Choisissez un thème avec le sélecteur. **Mon espace** conserve des favoris et des notes personnelles dans ce navigateur.
-- Le lecteur mémorise les positions de lecture et de la barre latérale lorsque le stockage du navigateur est disponible. Effacer les données du navigateur ou déplacer le manuel peut réinitialiser ces préférences.
-- Les commandes des images apparaissent au survol ou au focus clavier. Agrandissez dans le lecteur, zoomez, puis appuyez sur **Échap** pour revenir. Aucun plein écran système n’est nécessaire.
+- Utilisez la recherche dans l’en-tête ou **Ctrl+K**. Les résultats affichent la rubrique, un extrait et, lorsque possible, la section correspondante. Effacez les filtres de type de contenu et de langage du code pour élargir la recherche. La recherche du manuel est distincte de celle de votre bibliothèque.
+- Dépliez un sujet dans l’arbre pour consulter ses sous-pages. Survolez un titre ou placez-y le focus pour lire son nom complet et sa description. Le fil d’Ariane indique sa place dans l’arbre ; Précédent/Suivant suit le parcours de lecture proposé.
+- Utilisez le sommaire pour rejoindre une section. Le passage à l’autre langue conserve la page et son ancre lorsqu’elles sont présentes dans les deux éditions.
+- Choisissez un thème avec le sélecteur. **Mon espace** conserve favoris et notes personnelles dans ce navigateur. Ce contenu n’est pas ajouté à votre bibliothèque de Skills.
+- Les positions de lecture et de l’arbre sont mémorisées si le stockage est disponible. Effacer les données du navigateur ou déplacer le manuel peut réinitialiser ces préférences ; ne comptez pas sur ces notes comme seule copie d’un travail important.
+- Les images ont des commandes au survol, au focus clavier et sur écran tactile. Agrandissez dans le lecteur, zoomez, puis appuyez sur **Échap** pour revenir.
+- Les schémas proposent une description textuelle des éléments et relations ainsi qu’un agrandissement dans la fenêtre. Utilisez **Échap** ou Fermer pour revenir au texte ; le focus revient à la commande d’ouverture.
+
+La recherche ne conserve pas d’historique. Les filtres restent actifs pendant la navigation dans la fenêtre ouverte. Imprimer la page concerne le chapitre sélectionné.

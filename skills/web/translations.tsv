@@ -500,3 +500,29 @@ Téléchargement ou lancement impossible. Réessayez la mise à jour.	Unable to 
 Télécharger le guide pour mon IA	Download the guide for my AI
 Documentation	Documentation
 Ouvrir l’aide (F1)	Open help (F1)
+
+Rechercher une nouvelle version avec CyInstaller.	Check for a new version with CyInstaller.
+La mise à jour est téléchargée et vérifiée.	The update is downloaded and verified.
+Hors connexion : résultat en cache, sans vérification récente.	Offline: cached result, without a recent check.
+La fenêtre CyInstaller est ouverte. Enregistrez votre travail avant de confirmer. « Plus tard » laisse le serveur actif.	The CyInstaller window is open. Save your work before confirming. Later keeps the server running.
+Exécutez le premier setup CyInstaller hors ligne pour activer les mises à jour signées. Consultez la documentation pour préserver votre bibliothèque.	Run the first offline CyInstaller setup to enable signed updates. See the manual to preserve your library.
+Cette installation nécessite une réparation avec CyInstaller.	This installation needs repair with CyInstaller.
+Compilation de développement : mises à jour désactivées. Utilisez une installation CyInstaller pour les tester.	Development build: updates disabled. Use a CyInstaller installation to test updates.
+CyInstaller vérifie les releases signées, télécharge les mises à jour et propose un retour arrière après un démarrage échoué. Votre bibliothèque reste dans son dossier de données.	CyInstaller checks signed releases, downloads updates and offers rollback after a failed startup. Your library stays in its data folder.
+Ouvrir CyInstaller	Open CyInstaller
+Téléchargements et notes de version	Downloads and release notes
+Canal de mise à jour	Update channel
+Stable	Stable
+Bêta	Beta
+Précharger les mises à jour vérifiées sans les installer	Preload verified updates without installing them
+Enregistrez vos modifications avant de confirmer la mise à jour. Choisir « Plus tard » conserve le serveur actif.	Save your changes before accepting the update. Later keeps the server running.
+
+Démarrer à l’ouverture de session	Start at login
+Détection automatique, y compris à l’ouverture de session. Un chemin personnalisé est facultatif.	Automatic detection, including at login. A custom path is optional.
+Codex · chemin de l’exécutable	Codex · executable path
+Claude Code · chemin de l’exécutable	Claude Code · executable path
+OpenCode · chemin de l’exécutable	OpenCode · executable path
+Clés chiffrées pour votre compte utilisateur. Enregistrer un champ vide retire la clé locale. Les abonnements ChatGPT/Claude et les accès API sont distincts.	Keys encrypted for your user account. Saving an empty field removes the local key. ChatGPT/Claude subscriptions and API access are separate.
+Le chemin du client doit désigner un exécutable existant.	The client path must point to an existing executable.
+
+À l’ouverture de votre session, CyAICodex démarre discrètement dans la zone de notification. Le serveur reste actif lorsque vous fermez l’onglet. Il est indisponible lorsque le PC est éteint ou en veille.	At sign-in, CyAICodex starts quietly in the notification area. The server stays active when you close the tab. It is unavailable when the PC is off or asleep.

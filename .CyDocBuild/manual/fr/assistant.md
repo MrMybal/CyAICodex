@@ -4,10 +4,12 @@ title: Utiliser l’assistant intégré
 description: Préparer des Skills avec un fournisseur et des références sélectionnées.
 section: Assistant
 order: 10
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
+kind: guide
+previous: example-workflow
+next: backup
 ---
-
 
 ## Commencer une conversation {#content}
 

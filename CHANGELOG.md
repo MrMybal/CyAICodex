@@ -1,14 +1,14 @@
 # Changelog
 
-[Français](CHANGELOG.fr.md) · [README](README.md) · [Release 0.9.1](https://github.com/MrMybal/CyAICodex/releases/tag/v0.9.1)
+[Français](CHANGELOG.fr.md) · [README](README.md) · [Release 0.10.0](https://github.com/MrMybal/CyAICodex/releases/tag/v0.10.0)
 
 ## Current version and status
 
-**CyAICodex 0.9.1 · Beta · Windows x64.** Available for testing and feedback before stable availability.
+**CyAICodex 0.10.0 · Beta · Windows/Linux x64.** Available for testing and feedback before stable availability.
 
 ### Documented limitations
 
-- Only a Windows x64 installer is published. The installer and executable are not Authenticode-signed.
+- Windows x64 and Linux x64 installers are provided; Linux coverage is Ubuntu 22.04/24.04 and X11/headless mode. The installer and executable are not Authenticode-signed.
 - The server is local to an awake PC. There is no cloud sync or multi-device library service; a remote cloud client cannot reach this PC's localhost directly.
 - Search is lexical, without embeddings or semantic similarity.
 - Image references are still PNG, JPEG or WebP; CyAICodex stores originals and instructions but does not generate images. Vision support depends on provider and model.
@@ -18,6 +18,20 @@
 ### Bug reports
 
 These release notes do not publish a separate bug-by-bug list. Use the [issue tracker](https://github.com/MrMybal/CyAICodex/issues) for current reports and the [troubleshooting guide](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/troubleshooting) for diagnosis. Include the version and redacted reproduction steps when reporting a problem.
+
+## [0.10.0] - 2026-11-26
+
+- Add a native Linux x64 package and signed CyInstaller `.run` setup, validated on Ubuntu 22.04/24.04.
+- Support XDG login startup, per-user server locks, graceful SIGTERM shutdown and encrypted preferences through Secret Service.
+- Add bilingual Linux help and preserve local CLI/MCP integration across platforms.
+<!-- cyinstaller: severity=recommended -->
+
+- Replace Inno Setup and the application GitHub updater with signed CyInstaller packages and an installed-engine adapter.
+- Add stable/beta channels, verified preloading, normal shutdown, healthy-start confirmation and rollback handoff.
+- Preserve the existing data path and migrate recognized MCP entries after a successful first startup.
+- Keep the canonical CyAICodex default folder and allow a custom location; document occupied legacy targets and data-preserving reinstall without renaming existing installations.
+- Repackage the validated 0.10.0 binaries with updated bilingual offline help; preserve application identity, signing trust and data paths.
+- Update the English/French help and remove obsolete GitHub update credential controls.
 
 ## 0.9.1
 

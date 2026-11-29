@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, cp, rm, realpath, access } from 'node:fs/pr
 import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { extractComments } from 'cydoc/extract';
 import { importApi } from 'cydoc/api-import';
 
@@ -11,6 +12,10 @@ const configPath = join(work, 'cydoc.config.json');
 const config = JSON.parse(await readFile(configPath, 'utf8'));
 const out = resolve(work, config.out);
 if (relative(root, out).replaceAll('\\','/') !== 'Documentation') throw Error('Unexpected output');
+const provenance = JSON.parse(await readFile(join(work, 'vendor/provenance.json'), 'utf8'));
+const installed = JSON.parse(await readFile(join(work, 'node_modules/cydoc/package.json'), 'utf8'));
+const archiveHash = createHash('sha256').update(await readFile(join(work, 'vendor', provenance.archive))).digest('hex');
+if (installed.version !== provenance.version || archiveHash !== provenance.sha256) throw Error('CyDoc package does not match vendor/provenance.json; run npm ci.');
 async function cleanGenerated(path, expected) {
   if (relative(root, path).replaceAll('\\','/') !== expected) throw Error('Unsafe output path');
   try { if (await realpath(path) !== path) throw Error('Output must not be a link'); }
@@ -25,7 +30,7 @@ if (input !== join(work, '.generated', 'manual')) throw Error('Unexpected conten
 await mkdir(dirname(input), {recursive:true});
 await cp(join(work, 'manual'), input, {recursive:true});
 const front = (page, revision, extra={}) => {
-  const fields = {id:page.id, title:page.title, description:page.description, section:page.locale==='fr'?'Références / API publique':'Reference / Public API', parent:'tools', order:230, revision, ...(page.locale==='fr'?{sourceRevision:revision}:{}), ...extra};
+  const fields = {id:page.id, title:page.title, description:page.description, section:page.locale==='fr'?'Références / API publique':'Reference / Public API', parent:'tools', kind:'api', previous:'tools', next:'', order:230, revision, ...(page.locale==='fr'?{sourceRevision:revision}:{}), ...extra};
   return '---\n' + Object.entries(fields).map(([k,v])=>k+': '+JSON.stringify(v)).join('\n')+'\n---\n\n';
 };
 // One explicit source allowlist. Only tagged prose is extracted; no file listings.
@@ -70,6 +75,9 @@ for(const id of new Set(manifest.pages.map(p=>p.id))) {
  if(translated.length!==2)throw Error('Both languages required: '+id);
  const anchors=p=>p.headings.map(h=>h.id).sort().join('|');
  if(anchors(translated[0])!==anchors(translated[1]))throw Error('Translated anchors differ: '+id);
+ for (const field of ['parent','previous','next','kind']) {
+  if (translated[0][field] !== translated[1][field]) throw Error('Translated navigation differs: '+id+' ('+field+')');
+ }
 }
 if(manifest.pages.some(p=>['project-readme','building-help','translation-report','DocAI'].includes(p.id)||p.kind==='source'))throw Error('Internal content in human manual');
 run(python,[join(root,'tools/package_agent_skill.py'),'--output',join(out,'AgentSkills')]);

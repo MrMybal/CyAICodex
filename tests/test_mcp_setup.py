@@ -1,5 +1,6 @@
 import asyncio
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -22,6 +23,7 @@ def options(**kwargs):
     return dict(without_token=False,project_id='',type_id='',include_global=True,writable=False,**kwargs)
 
 
+@pytest.mark.skipif(sys.platform != 'win32', reason='Windows Store profile discovery')
 def test_claude_store_profile_detected_before_first_mcp_configuration(tmp_path,monkeypatch):
     monkeypatch.setenv('APPDATA',str(tmp_path/'roaming'))
     monkeypatch.setenv('LOCALAPPDATA',str(tmp_path/'local'))

@@ -15,6 +15,12 @@ def root_path():
 
 def default_data():
     root = root_path()
+    from .cyinstaller import installation_record
+    record = installation_record(root)
+    if record:
+        return Path(record['paths']['data'])
+    if os.name != 'nt':
+        return Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share')) / 'CyAICodex/data'
     if (root / 'installed.txt').is_file():
         return Path(os.environ['LOCALAPPDATA']) / 'CyAICodex' / 'data'
     return root / 'data'
@@ -29,7 +35,7 @@ def launch_background(args):
     env = {**os.environ, 'PYINSTALLER_RESET_ENVIRONMENT': '1'}
     env.pop('CYAICODEX_MCP_TOKEN', None)
     return subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
+                            stderr=subprocess.DEVNULL, start_new_session=os.name != 'nt', creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
 
 
 def launch_independent(args, visible=False):
@@ -64,17 +70,25 @@ def kernel():
     return dll
 
 
-def maintenance_active():
+def maintenance_active(include_engine=True):
     if os.name != 'nt':
+        if include_engine:
+            from .cyinstaller import operation_active
+            return operation_active(root_path())
         return False
     dll = kernel()
     handle = dll.OpenMutexW(0x100000, False, 'Local\\CyAICodex-Install')
     if handle:
         dll.CloseHandle(handle)
-    return bool(handle)
+    if handle:
+        return True
+    if include_engine:
+        from .cyinstaller import operation_active
+        return operation_active(root_path())
+    return False
 
 
-class Instance:
+class WindowsInstance:
     def __init__(self, port):
         self.dll = kernel()
         self.mutex = self.dll.CreateMutexW(None, False, f'Local\\CyAICodex-Server-{port}')
@@ -82,6 +96,10 @@ class Instance:
         if not self.mutex:
             raise OSError('Cannot create CyAICodex instance lock')
         self.event = self.dll.CreateEventW(None, True, False, f'Local\\CyAICodex-Stop-{port}') if self.owner else None
+
+    def request_stop(self):
+        if self.event:
+            self.dll.SetEvent(self.event)
 
     def stopped(self):
         return self.event and self.dll.WaitForSingleObject(self.event, 0) == 0
@@ -94,7 +112,8 @@ class Instance:
 
 def stop_server(port):
     if os.name != 'nt':
-        return
+        from .posix_runtime import stop_server as stop_posix
+        return stop_posix(port)
     dll = kernel()
     event = dll.OpenEventW(2, False, f'Local\\CyAICodex-Stop-{port}')
     if not event:
@@ -113,8 +132,6 @@ def stop_server(port):
 
 
 def ensure_server(port, data_dir):
-    if maintenance_active():
-        raise RuntimeError('CyAICodex is being updated. Reconnect after installation.')
     url = f'http://127.0.0.1:{port}/health'
     def ready():
         try:
@@ -128,13 +145,15 @@ def ensure_server(port, data_dir):
         return True
     if ready():
         return
+    if maintenance_active():
+        raise RuntimeError('CyAICodex is being updated. Reconnect after installation.')
     launch_independent(command('--no-open', '--port', str(port), '--data-dir', str(data_dir)))
     deadline = time.monotonic() + 35
     while time.monotonic() < deadline:
-        if maintenance_active():
-            raise RuntimeError('CyAICodex is being updated.')
         if ready():
             return
+        if maintenance_active():
+            raise RuntimeError('CyAICodex is being updated.')
         time.sleep(.2)
     raise RuntimeError('CyAICodex did not start in time.')
 
@@ -142,7 +161,8 @@ def ensure_server(port, data_dir):
 def watch_bridge(port):
     """Release the executable during setup even while stdin is idle."""
     if os.name != 'nt':
-        return
+        from .posix_runtime import watch_bridge as watch_posix
+        return watch_posix(port)
     dll = kernel()
     while True:
         event = dll.OpenEventW(0x100000, False, f'Local\\CyAICodex-Stop-{port}')
@@ -152,6 +172,46 @@ def watch_bridge(port):
                     os._exit(0)
             finally:
                 dll.CloseHandle(event)
-        if maintenance_active():
+        if maintenance_active(include_engine=False):
             os._exit(0)
         time.sleep(.2)
+
+
+if os.name == "nt":
+    Instance = WindowsInstance
+else:
+    from .posix_runtime import Instance
+
+
+def child_environment(extra=None):
+    """External programs need the system loader path, not PyInstaller's bundled libraries."""
+    env = dict(os.environ if extra is None else extra)
+    if getattr(sys, 'frozen', False) and sys.platform.startswith('linux'):
+        original = env.pop('LD_LIBRARY_PATH_ORIG', None)
+        if original:
+            env['LD_LIBRARY_PATH'] = original
+        else:
+            env.pop('LD_LIBRARY_PATH', None)
+    return env
+
+
+def open_url(url, new=2):
+    if os.name == 'nt':
+        import webbrowser
+        return webbrowser.open(url, new=new)
+    import shutil
+    import json
+    opener = shutil.which('xdg-open')
+    if not opener:
+        raise OSError('Install a desktop URL handler (xdg-open) to open the interface or manual.')
+    if url.startswith('http://127.0.0.1:') and '#token=' in url:
+        from .posix_runtime import runtime_folder
+        # Reuse one private file: do not put an admin token in a process argument.
+        target = runtime_folder() / 'launch.html'
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as output:
+            output.write('<!doctype html><meta charset="utf-8"><title>CyAICodex</title><script>location.replace(' + json.dumps(url) + ')</script>')
+        url = target.as_uri()
+    subprocess.Popen([opener, url], env=child_environment(), stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return True

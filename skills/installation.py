@@ -1,6 +1,7 @@
 """Per-user installation maintenance; application data survives uninstall."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import sqlite3
@@ -97,9 +98,37 @@ def main():
     store = Store(args.data_dir)
     from .examples import seed_examples
     seed_examples(store)
+    if os.environ.get('CYI_APP_ID'):
+        return  # External client changes wait until the new server is healthy.
     reconnect_existing(store)
     store.set_setting('installation_root', str(root_path()))
     if args.startup is not None:
         set_startup(args.startup == 'enabled', 8765, args.data_dir)
     elif startup_enabled():
         set_startup(True, 8765, args.data_dir)
+
+
+def complete_managed_startup(store):
+    """After confirmation, reconnect recognized clients and retire only our old Run entry."""
+    current = str(root_path())
+    if store.setting('cyinstaller_installation_root') == current:
+        return
+    previous = store.setting('installation_root')
+    if previous and Path(previous).resolve() != root_path().resolve():
+        store.set_setting('previous_install_root', previous)
+    if not os.environ.get('CYI_SANDBOX'):
+        reconnect_existing(store)
+        if os.name == 'nt' and previous:
+            import winreg
+            from .startup import RUN_KEY, VALUE_NAME
+            try:
+                with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_READ | winreg.KEY_SET_VALUE) as key:
+                    command, _ = winreg.QueryValueEx(key, VALUE_NAME)
+                    executable = str(Path(previous) / 'CyAICodex.exe').casefold()
+                    value = command.strip().casefold()
+                    if value.startswith('"' + executable + '" ') or value == '"' + executable + '"' or value.startswith(executable + ' '):
+                        winreg.DeleteValue(key, VALUE_NAME)
+            except FileNotFoundError:
+                pass
+    store.set_setting('installation_root', current)
+    store.set_setting('cyinstaller_installation_root', current)

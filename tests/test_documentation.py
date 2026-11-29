@@ -40,13 +40,15 @@ def test_complete_bilingual_export_and_translation_tracking(manifest):
     groups = {lang: {p['id']: p for p in manifest['pages'] if p['locale'] == lang} for lang in ('en','fr')}
     assert groups['en'].keys() == groups['fr'].keys()
     api = {'api-' + name.replace('_','-') + '-' + name.replace('_','-') for name in ('get_context','get_setup_guide','search_skills','get_skill','create_skill','update_skill','search_images','get_image','view_image','import_image','update_image')}
-    assert ORIGINAL_IDS | {'help-integration','license','changelog','data-contracts'} | api == groups['en'].keys()
+    assert ORIGINAL_IDS | {'linux','help-integration','license','changelog','data-contracts'} | api == groups['en'].keys()
     assert not {'building-help','project-readme','translation-report','DocAI'} & groups['en'].keys()
     for name, english in groups['en'].items():
         french = groups['fr'][name]
         assert english['html'] and french['html']
         assert english['text'] != french['text']
         assert english.get('parent') == french.get('parent')
+        for field in ('previous', 'next', 'kind'):
+            assert english.get(field) == french.get(field), (name, field)
         if english.get('parent'): assert english['parent'] in groups['en']
         assert english['kind'] != 'source'
         assert 'def create_app' not in english['text']
@@ -57,6 +59,29 @@ def test_complete_bilingual_export_and_translation_tracking(manifest):
     api = groups['en']['help-integration']
     assert api['source'].startswith('skills/documentation.py:') and api['symbol'] == 'help_url'
     assert 'open_help' in api['text']
+
+
+def test_learning_path_and_reference_branches(manifest):
+    """Illustrated guides stay discoverable; daily tasks serve both platforms."""
+    for locale in ('en', 'fr'):
+        pages = {p['id']: p for p in manifest['pages'] if p['locale'] == locale}
+        path, seen = 'welcome', []
+        while path:
+            assert path not in seen, 'Reading path must terminate, not loop'
+            seen.append(path)
+            page = pages[path]
+            assert page['kind'] == 'guide'
+            following = page.get('next', '')
+            if following:
+                assert pages[following]['previous'] == path
+            path = following
+        assert {'quick-start', 'skills', 'mcp', 'example-workflow', 'backup', 'updates'} <= set(seen)
+        assert pages['welcome']['previous'] == pages['updates']['next'] == ''
+        assert pages['windows']['parent'] == pages['linux']['parent'] == 'quick-start'
+        assert not pages['backup'].get('parent') and not pages['updates'].get('parent')
+        for page in pages.values():
+            if page.get('symbol'):
+                assert page['kind'] == 'api' and page['next'] == ''
 
 
 def test_export_resources_are_local_and_only_image_is_bundled(manifest):
@@ -105,12 +130,12 @@ def test_local_urls_encode_paths_and_preserve_targets(tmp_path, monkeypatch, man
     assert documentation.help_url('en','quickstart').endswith('#/en/quick-start')
     assert documentation.help_url('en','skills',media='skills-illustration').endswith('#/en/skills?media=skills-illustration')
     calls = []
-    monkeypatch.setattr(documentation.webbrowser, 'open', lambda url, new: calls.append((url,new)) or True)
+    monkeypatch.setattr('skills.runtime.open_url', lambda url, new=2: calls.append((url,new)) or True)
     assert documentation.open_help('fr','backup','restore') == url
     assert calls == [(url,2)]
     for args in [('de','welcome'),('en','missing'),('en','backup','missing'),('en','skills',None,'missing')]:
         with pytest.raises(ValueError): documentation.help_url(*args)
-    monkeypatch.setattr(documentation.webbrowser, 'open', lambda *a,**kw: False)
+    monkeypatch.setattr('skills.runtime.open_url', lambda *a,**kw: False)
     with pytest.raises(OSError): documentation.open_help()
     (local/'Documentation.html').unlink()
     with pytest.raises(FileNotFoundError): documentation.help_url()

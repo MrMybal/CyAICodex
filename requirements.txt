@@ -7,3 +7,8 @@ pillow>=11,<13
 tomlkit==0.15.1
 json5==0.15.0
 pywin32==312; sys_platform == "win32"
+
+keyring==25.7.0; sys_platform == "linux"
+python-xlib==0.33; sys_platform == "linux"
+
+async-timeout==5.0.1; python_version < "3.11"

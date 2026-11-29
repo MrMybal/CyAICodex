@@ -11,12 +11,16 @@ else:
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
+    except Exception as exc:
         import logging
         import os
         logging.exception("Impossible de démarrer CyAICodex")
         if os.name == "nt" and not any(flag in sys.argv for flag in ('--mcp-stdio', '--finish-install', '--stop')):
             import ctypes
+            from skills.cyinstaller import EngineError
+            if isinstance(exc, EngineError):
+                ctypes.windll.user32.MessageBoxW(None, str(exc), 'CyAICodex — CyInstaller', 16)
+                raise
             ctypes.windll.user32.MessageBoxW(None,
                 "CyAICodex n'a pas pu démarrer. Consultez data\\cyaicodex.log et vérifiez que le port 8765 est libre.",
                 "CyAICodex", 16)

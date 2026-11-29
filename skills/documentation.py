@@ -128,7 +128,8 @@ def help_url(locale='en', page='welcome', anchor=None, media=None):
 
 def open_help(locale='en', page='welcome', anchor=None, media=None):
     url = help_url(locale, page, anchor, media)
-    if not webbrowser.open(url, new=2):
+    from .runtime import open_url
+    if not open_url(url, new=2):
         raise OSError('The system browser could not open local documentation.')
     return url
 
@@ -136,7 +137,7 @@ def open_help(locale='en', page='welcome', anchor=None, media=None):
 def legacy_help_page(lang='en'):
     french = lang == 'fr'
     title = 'Ouvrir la documentation locale' if french else 'Open local documentation'
-    text = 'Le manuel utilise maintenant CyDoc. Ouvrez-le depuis l’icône Windows ou le bouton ci-dessous.' if french else 'The manual now uses CyDoc. Open it from the Windows tray or the button below.'
+    text = 'Le manuel utilise CyDoc. Ouvrez-le depuis l’icône de notification ou le bouton ci-dessous.' if french else 'The manual uses CyDoc. Open it from the notification icon or the button below.'
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CyAICodex — Documentation</title><link rel="stylesheet" href="/static/style.css"><script src="/static/help.js" defer></script></head><body class="help-launcher"><main><h1>{title}</h1><p>{text}</p><button class="primary" data-open-help="legacy">{title}</button><p id="help-launch-status" role="status"></p></main></body></html>'''
 
 

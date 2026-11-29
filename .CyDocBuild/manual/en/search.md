@@ -4,10 +4,12 @@ title: Find the right resource
 description: Find Skills and image references with keywords and filters.
 section: Library
 order: 3
-revision: 2
+revision: 3
 parent: skills
+kind: guide
+previous: skills
+next: history
 ---
-
 
 ## Search and filter {#content}
 

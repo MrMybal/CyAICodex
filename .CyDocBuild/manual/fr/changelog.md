@@ -3,13 +3,23 @@ id: changelog
 title: Historique des versions
 section: Au quotidien
 order: 270
-revision: 3
-sourceRevision: 3
+revision: 6
+sourceRevision: 6
 description: Évolutions visibles dans les versions publiées.
 parent: updates
+kind: guide
+previous: updates
+next: ""
 ---
 
 ## Versions publiées {#content}
+
+## 0.10.0 {#v0-10-0}
+
+- Adoption des releases signées CyInstaller, de la fenêtre de mise à jour, de la confirmation du démarrage et du retour arrière.
+- Conservation de la bibliothèque et basculement depuis l’ancien installateur par setup hors ligne de confiance après préparation d’une destination occupée.
+- Dossier proposé CyAICodex, choix d’un autre emplacement et procédure de déplacement avec conservation des données sans renommer les installations gérées.
+- Manuel anglais/français CyDoc 0.2.0 actualisé en réutilisant les binaires applicatifs validés.
 
 ## 0.9.1 {#v0-9-1}
 

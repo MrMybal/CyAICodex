@@ -4,9 +4,11 @@ title: Create and organize Skills
 description: Write, classify, publish or archive reusable instructions.
 section: Library
 order: 2
-revision: 2
+revision: 3
+kind: guide
+previous: quick-start
+next: projects
 ---
-
 
 ## Write a Skill {#content}
 

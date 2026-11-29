@@ -4,10 +4,12 @@ title: Outils MCP et compatibilité
 description: Transports MCP, contrats des outils, ressources et noms compatibles.
 section: Références / API publique
 order: 17
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
+kind: api
+previous: ""
+next: ""
 ---
-
 
 ## Opérations MCP {#content}
 

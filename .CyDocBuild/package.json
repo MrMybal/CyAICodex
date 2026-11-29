@@ -1,7 +1,7 @@
 {
   "name": "cyaicodex-documentation",
   "private": true,
-  "version": "0.9.1",
+  "version": "0.10.0",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -11,6 +11,6 @@
     "check": "node build.mjs --check"
   },
   "devDependencies": {
-    "cydoc": "file:vendor/cydoc-0.1.0-6ddf9a5.tgz"
+    "cydoc": "file:vendor/cydoc-0.2.0-9837f81.tgz"
   }
 }

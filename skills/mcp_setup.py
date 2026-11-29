@@ -1,5 +1,6 @@
 """Install only our MCP entry and diagnose the actual configured transport."""
 import asyncio
+from .compat import timeout as operation_timeout
 import json
 import os
 from pathlib import Path
@@ -31,6 +32,8 @@ def config_path(client):
         folder = Path(os.environ.get('XDG_CONFIG_HOME', home/'.config'))/'opencode'
         return folder/('opencode.jsonc' if (folder/'opencode.jsonc').exists() else 'opencode.json')
     if client == 'claude_desktop':
+        if os.name != 'nt':
+            return Path(os.environ.get('XDG_CONFIG_HOME', home/'.config'))/'Claude/claude_desktop_config.json'
         standard = Path(os.environ.get('APPDATA', home/'AppData/Roaming'))/'Claude/claude_desktop_config.json'
         local = Path(os.environ.get('LOCALAPPDATA', home/'AppData/Local'))
         packaged = [folder/'claude_desktop_config.json' for folder in (local/'Packages').glob('Claude_*/LocalCache/Roaming/Claude') if folder.is_dir()]
@@ -101,7 +104,7 @@ class MCPSetup:
         return self.paths[client] if self.paths else config_path(client)
 
     def launch_command(self):
-        executable = self.root / 'CyAICodex.exe'
+        executable = self.root / ('CyAICodex.exe' if os.name == 'nt' else 'CyAICodex')
         prefix = [str(executable)] if executable.is_file() else [sys.executable, str(self.root / 'run.py')]
         return prefix + ['--mcp-stdio', '--port', str(self.port), '--data-dir', str(self.store.folder.resolve())]
 
@@ -129,7 +132,7 @@ class MCPSetup:
             previous = self.store.setting(key)
             if previous:
                 roots.append(Path(previous))
-        allowed = {str(root / name).lower() for root in roots for name in ('CyAICodex.exe', 'CyAICodex-MCP.exe')}
+        allowed = {str(root / name).lower() for root in roots for name in ('CyAICodex', 'CyAICodex.exe', 'CyAICodex-MCP.exe')}
         return str(command[0]).lower() in allowed or command == self.launch_command()
 
     def token(self, client, entry):
@@ -230,7 +233,7 @@ class MCPSetup:
                     if not {'get_context','search_methods','import_image'}.issubset(result['tools']):
                         raise ValueError('Version MCP incomplète : mettez à jour CyAICodex.')
                     result['context'] = context.structuredContent or json.loads(context.content[0].text)
-            async with asyncio.timeout(50):
+            async with operation_timeout(50):
                 if entry.get('command'):
                     command = entry['command']
                     command = command if isinstance(command, list) else [command, *entry.get('args', [])]

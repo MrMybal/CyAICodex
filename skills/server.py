@@ -21,7 +21,7 @@ from .store import Conflict, Method, Store
 from .startup import startup_enabled, set_startup
 from .images import ImageLibrary, ImageDescription, MAX_BYTES
 from . import __version__
-from .local_clients import client_command, local_status, launch_login, ollama_url
+from .local_clients import client_command, local_status, launch_login, ollama_url, executable_path
 from .mcp_setup import MCPSetup, CLIENTS
 from .i18n import language, translate, translated_status, render_index, browser_catalog
 from . import connectors
@@ -87,10 +87,10 @@ class StartupRequest(BaseModel):
 
 
 class UpdateSettings(BaseModel):
+    model_config = {'extra': 'forbid'}
     automatic: bool = True
-    use_git: bool = False
-    token: str = Field(default='', max_length=1000)
-    clear_token: bool = False
+    channel: Literal['stable', 'beta'] = 'stable'
+    auto_download: bool = False
 
 
 class LanguageRequest(BaseModel):
@@ -167,7 +167,7 @@ class LocalSecurity:
         await self.app(scope, receive, send)
 
 
-def create_app(folder, port=8765):
+def create_app(folder, port=8765, engine=None):
     store = Store(folder)
     images = ImageLibrary(store)
     setup = MCPSetup(store, port)
@@ -327,12 +327,11 @@ def create_app(folder, port=8765):
         return f"Task: {task}\nRead get_context, search_skills and get_skill before starting."
 
     login = CodexLogin(store)
-    updater = Updater(store, port)
+    updater = Updater(store, port, engine)
     async def watch_updates():
         await asyncio.sleep(15)
         while True:
-            if updater.settings()['automatic']:
-                await asyncio.to_thread(updater.check)
+            await asyncio.to_thread(updater.check, automatic=True)
             await asyncio.sleep(6 * 60 * 60)
 
     @asynccontextmanager
@@ -505,9 +504,10 @@ def create_app(folder, port=8765):
         if data['writable'] is None:
             data['writable'] = preferences(store).default_writable
         import sys
+        import os
         root = Path(sys.executable).parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
         return {**store.new_connection(**data), "url": f"http://127.0.0.1:{port}/mcp",
-                'bridge_path': str(root/'CyAICodex.exe'), 'command': setup.launch_command()}
+                'bridge_path': str(root / ('CyAICodex.exe' if os.name == 'nt' else 'CyAICodex')), 'command': setup.launch_command()}
 
     @app.put('/api/connections/{connection_id}')
     async def connection_permissions(connection_id: str, request: Request):
@@ -533,8 +533,8 @@ def create_app(folder, port=8765):
             raise ValueError('L’adresse Ollama doit être une URL HTTP locale sans chemin.')
         for field in ('codex_path','claude_code_path','opencode_path'):
             value = getattr(body, field)
-            if value and (not Path(value).is_file() or Path(value).suffix.lower() != '.exe'):
-                raise ValueError('Le chemin du client doit désigner un fichier .exe existant.')
+            if value and not executable_path(value):
+                raise ValueError('Le chemin du client doit désigner un exécutable existant.')
         with store.db() as db:
             for key in ('codex_path','claude_code_path','opencode_path','ollama_url'):
                 db.execute('INSERT OR REPLACE INTO settings VALUES(?,?)', (key,getattr(body,key)))
@@ -646,7 +646,8 @@ def create_app(folder, port=8765):
     @app.get("/api/startup")
     def read_startup():
         import os
-        return {"enabled": startup_enabled(), "supported": os.name == "nt"}
+        import sys
+        return {"enabled": startup_enabled(updater.engine), "supported": os.name == "nt" or sys.platform.startswith("linux")}
 
     @app.get('/api/updates')
     def update_status():
@@ -667,7 +668,7 @@ def create_app(folder, port=8765):
     @app.put("/api/startup")
     def update_startup(body: StartupRequest):
         try:
-            enabled = set_startup(body.enabled, port, store.folder)
+            enabled = set_startup(body.enabled, port, store.folder, updater.engine)
         except OSError as exc:
             raise ValueError("Windows a refusé le changement du démarrage automatique.") from exc
         return {"enabled": enabled, "supported": True}

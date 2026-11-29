@@ -12,6 +12,9 @@ import httpx
 
 
 def main():
+    if os.name != 'nt':
+        import signal
+        signal.signal(signal.SIGTERM, lambda *args: sys.exit(0))
     parser = argparse.ArgumentParser()
     parser.add_argument('--mcp-stdio', action='store_true')
     parser.add_argument('--port', type=int, default=8765)

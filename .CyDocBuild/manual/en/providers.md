@@ -4,10 +4,12 @@ title: Provider and connector reference
 description: Choose among local clients, local models and API providers.
 section: Assistant
 order: 11
-revision: 2
+revision: 3
 parent: assistant
+kind: guide
+previous: assistant
+next: backup
 ---
-
 
 ## Choose your provider {#content}
 

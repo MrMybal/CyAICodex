@@ -4,9 +4,11 @@ title: MCP tools and compatibility
 description: MCP transports, tool contracts, resources and compatibility names.
 section: Reference / Public API
 order: 17
-revision: 2
+revision: 3
+kind: api
+previous: ""
+next: ""
 ---
-
 
 ## MCP operations {#content}
 

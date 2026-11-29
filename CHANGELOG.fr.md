@@ -1,14 +1,14 @@
 # Historique des versions
 
-[English](CHANGELOG.md) · [README](README.fr.md) · [Version 0.9.1](https://github.com/MrMybal/CyAICodex/releases/tag/v0.9.1)
+[English](CHANGELOG.md) · [README](README.fr.md) · [Version 0.10.0](https://github.com/MrMybal/CyAICodex/releases/tag/v0.10.0)
 
 ## Version actuelle et statut
 
-**CyAICodex 0.9.1 · Bêta · Windows x64.** Disponible pour les essais et retours avant une disponibilité stable.
+**CyAICodex 0.10.0 · Bêta · Windows/Linux x64.** Disponible pour les essais et retours avant une disponibilité stable.
 
 ### Limites documentées
 
-- Seul un installateur Windows x64 est publié. L’installateur et l’exécutable ne sont pas signés avec Authenticode.
+- Les installateurs Windows x64 et Linux x64 sont fournis ; Linux est validé sur Ubuntu 22.04/24.04 en X11 ou sans interface. L’installateur et l’exécutable ne sont pas signés avec Authenticode.
 - Le serveur reste local à un PC éveillé. Il n’existe ni synchronisation cloud ni bibliothèque multi-appareils ; un client cloud distant ne peut pas joindre directement le localhost de ce PC.
 - La recherche est lexicale, sans embeddings ni similarité sémantique.
 - Les références d’images sont des PNG, JPEG ou WebP fixes ; CyAICodex conserve originaux et consignes, sans générer d’images. La vision dépend du fournisseur et du modèle.
@@ -18,6 +18,20 @@
 ### Signalements de problèmes
 
 Ces notes ne publient pas de liste séparée détaillant chaque bug. Utilisez le [suivi des problèmes](https://github.com/MrMybal/CyAICodex/issues) pour les signalements actuels et le [guide de dépannage](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/troubleshooting) pour le diagnostic. Lors d’un signalement, indiquez la version et des étapes de reproduction expurgées des données privées.
+
+## [0.10.0] - 2026-11-26
+
+- Ajout du paquet Linux x64 et de l’installateur CyInstaller `.run` signé, validés sur Ubuntu 22.04/24.04.
+- Démarrage XDG, verrou du serveur par utilisateur, arrêt SIGTERM propre et préférences chiffrées avec Secret Service.
+- Aide Linux bilingue et intégrations CLI/MCP natives préservées.
+<!-- cyinstaller: severity=recommended -->
+
+- Remplacement d’Inno Setup et de l’updater GitHub applicatif par des paquets signés CyInstaller et un adaptateur du moteur installé.
+- Canaux stable/bêta, préchargement vérifié, fermeture normale, confirmation du démarrage et relais de retour arrière.
+- Conservation du dossier de données et migration des entrées MCP reconnues après un premier démarrage réussi.
+- Dossier par défaut CyAICodex et choix d’un emplacement personnalisé ; procédure pour les anciennes cibles occupées et la réinstallation avec conservation des données, sans renommer les installations existantes.
+- Reconditionnement des binaires 0.10.0 validés avec le manuel bilingue actualisé, en conservant identité, confiance de signature et chemins de données.
+- Mise à jour de l’aide anglaise/française et retrait des réglages d’identifiants GitHub obsolètes.
 
 ## 0.9.1
 

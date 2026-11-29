@@ -4,11 +4,13 @@ title: Retrouver la bonne ressource
 description: Retrouver des Skills et des références visuelles par mots-clés et filtres.
 section: Bibliothèque
 order: 3
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
 parent: skills
+kind: guide
+previous: skills
+next: history
 ---
-
 
 ## Rechercher et filtrer {#content}
 

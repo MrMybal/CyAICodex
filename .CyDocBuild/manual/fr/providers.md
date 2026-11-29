@@ -4,11 +4,13 @@ title: Référence des fournisseurs et connecteurs
 description: Choisir entre clients locaux, modèles locaux et fournisseurs API.
 section: Assistant
 order: 11
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
 parent: assistant
+kind: guide
+previous: assistant
+next: backup
 ---
-
 
 ## Choisir votre fournisseur {#content}
 

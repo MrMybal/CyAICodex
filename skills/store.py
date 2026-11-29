@@ -56,7 +56,7 @@ def database_path(folder):
 class Store:
     def __init__(self, folder):
         self.folder = Path(folder)
-        self.folder.mkdir(parents=True, exist_ok=True)
+        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.path = database_path(self.folder)
         with self.db() as db:
             db.executescript("""

@@ -4,10 +4,13 @@ title: Images et consignes de préservation
 description: Importer des originaux et décrire ce que les futures modifications doivent préserver.
 section: Bibliothèque
 order: 6
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
+kind: guide
+parent: skills
+previous: skills
+next: example-workflow
 ---
-
 
 ## Importer une référence {#content}
 

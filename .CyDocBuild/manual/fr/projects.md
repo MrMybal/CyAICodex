@@ -4,11 +4,13 @@ title: Projets, types et visibilité
 description: Définir la visibilité par portée globale, type de projet ou projet.
 section: Bibliothèque
 order: 5
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
 parent: skills
+kind: guide
+previous: skills
+next: mcp
 ---
-
 
 ## Choisir qui peut consulter chaque ressource {#content}
 
@@ -20,7 +22,55 @@ parent: skills
 ## Une connexion de projet peut lire {#diagram-1}
 
 ```diagram
-{"type": "flow", "title": "Une connexion projet peut lire", "nodes": [{"id": "context", "label": "Connexion projet", "x": 0, "y": 120, "width": 220}, {"id": "global", "label": "Globaux si activés", "x": 340, "y": 0, "width": 300}, {"id": "type", "label": "Skills du type de projet", "x": 340, "y": 120, "width": 300}, {"id": "project", "label": "Skills de ce projet", "x": 340, "y": 240, "width": 300}], "edges": [{"from": "context", "to": "global"}, {"from": "context", "to": "type"}, {"from": "context", "to": "project"}]}
+{
+  "type": "flow",
+  "title": "Une connexion projet peut lire",
+  "nodes": [
+    {
+      "id": "context",
+      "label": "Connexion projet",
+      "x": 0,
+      "y": 120,
+      "width": 220
+    },
+    {
+      "id": "global",
+      "label": "Globaux si activés",
+      "x": 340,
+      "y": 0,
+      "width": 300
+    },
+    {
+      "id": "type",
+      "label": "Skills du type de projet",
+      "x": 340,
+      "y": 120,
+      "width": 300
+    },
+    {
+      "id": "project",
+      "label": "Skills de ce projet",
+      "x": 340,
+      "y": 240,
+      "width": 300
+    }
+  ],
+  "edges": [
+    {
+      "from": "context",
+      "to": "global"
+    },
+    {
+      "from": "context",
+      "to": "type"
+    },
+    {
+      "from": "context",
+      "to": "project"
+    }
+  ],
+  "description": "Une connexion projet réunit les ressources publiées de ce projet, de son type et éventuellement les globales ; les autres projets restent exclus."
+}
 ```
 
 - **Skills globaux** — Uniquement si Inclure les globaux est activé.

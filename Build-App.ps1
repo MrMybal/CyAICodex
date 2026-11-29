@@ -9,4 +9,4 @@ if ($LASTEXITCODE -ne 0) { throw 'PyInstaller installation failed.' }
 & '.\.venv\Scripts\python.exe' -m PyInstaller --noconfirm packaging\cyaicodex.spec
 if ($LASTEXITCODE -ne 0) { throw 'Application build failed.' }
 Write-Host 'Application available: dist\CyAICodex\CyAICodex.exe'
-Write-Host 'Keep _internal and Documentation next to the executable. Use the installer for updates.'
+Write-Host 'Keep _internal and Documentation next to the executable. CyInstaller creates _cyinstall during setup; an unpackaged build does not update itself.'

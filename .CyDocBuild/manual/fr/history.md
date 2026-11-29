@@ -4,11 +4,13 @@ title: Historique et modifications simultanées
 description: Consulter les révisions et résoudre un conflit de modifications.
 section: Bibliothèque
 order: 4
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
 parent: skills
+kind: guide
+previous: search
+next: example-workflow
 ---
-
 
 ## Consulter une révision enregistrée {#content}
 

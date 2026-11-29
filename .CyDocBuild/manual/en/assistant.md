@@ -4,9 +4,11 @@ title: Use the integrated assistant
 description: Draft reusable Skills with a provider and selected references.
 section: Assistant
 order: 10
-revision: 2
+revision: 3
+kind: guide
+previous: example-workflow
+next: backup
 ---
-
 
 ## Start a conversation {#content}
 

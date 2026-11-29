@@ -5,8 +5,11 @@ description: Champs, règles de portée et format des fiches avec versions.
 section: Références / API publique
 parent: tools
 order: 220
-revision: 1
-sourceRevision: 1
+revision: 2
+sourceRevision: 2
+kind: api
+previous: tools
+next: ""
 ---
 
 ## Règles communes des fiches {#content}

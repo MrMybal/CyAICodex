@@ -13,8 +13,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>AGPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="CHANGELOG.fr.md"><strong>0.9.1</strong></a><br><strong>BÊTA</strong></p>
-      <p><a href="https://github.com/MrMybal/CyAICodex/releases/download/v0.9.1/CyAICodex-Setup-0.9.1.exe"><strong>Télécharger</strong></a><br><sub>Windows x64 · installateur</sub></p>
+      <p><sub>Version</sub><br><a href="CHANGELOG.fr.md"><strong>0.10.0</strong></a><br><strong>BÊTA</strong></p>
+      <p><a href="https://github.com/MrMybal/CyAICodex/releases/download/v0.10.0/CyAICodex-0.10.0-win-x64-setup.exe"><strong>Télécharger</strong></a><br><sub>Windows x64 · installateur</sub></p>
     </td>
   </tr>
 </table>
@@ -24,7 +24,7 @@
 
 Une bibliothèque locale partagée de Skills réutilisables et de références visuelles pour travailler avec plusieurs clients IA ou projets. Rédigez une procédure une fois, classez-la par projet et rendez les mêmes ressources publiées accessibles par MCP.
 
-> **BÊTA · 0.9.1**
+> **BÊTA · 0.10.0**
 >
 > Une version Windows est disponible pour les essais et retours avant une disponibilité stable. Consultez les [changements et limites documentées](CHANGELOG.fr.md) avant l’installation ou la mise à jour.
 
@@ -55,19 +55,33 @@ Une connexion projet peut inclure ce projet, son type et les ressources globales
 - **Accès MCP par portée** : ressources publiées uniquement, connexions nommées, jetons révocables et droits d’écriture propres à chaque connexion.
 - **Références visuelles** : originaux préservés, aperçus et consignes d’utilisation avec versions ; une variante d’image est une nouvelle ressource.
 - **Assistant intégré** : clients locaux, serveurs de modèles locaux et fournisseurs API ; transformez une réponse relue en brouillon de Skill avant de l’enregistrer.
-- **Intégration Windows** : commandes dans la zone de notification, démarrage facultatif à l’ouverture de session et mises à jour GitHub avec contrôle de taille et d’empreinte de l’installateur.
+- **Intégration Windows** : commandes dans la zone de notification, démarrage facultatif à l’ouverture de session et mises à jour CyInstaller signées depuis les releases GitHub.
 - **Anglais et français** : anglais par défaut, préférence de langue conservée et manuel CyDoc illustré avec recherche, thèmes, F1 et aide contextuelle.
 
 Le [manuel complet](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/welcome) couvre installation, fournisseurs, droits, sauvegardes et API MCP publique. Le même lecteur est installé dans `Documentation/Documentation.html` avec son dossier `DocData/` ; sa lecture ne nécessite ni serveur ni Internet.
+
+[Prise en main](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/quick-start) · [Tutoriel de partage](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/example-workflow) · [Commandes du lecteur](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/language/reader). Le lecteur CyDoc 0.2.0 propose des parcours Précédent/Suivant, une recherche vers les sections et des schémas agrandissables avec alternative textuelle.
 
 ---
 
 ## Installation
 
+### Aperçu Linux 0.10.0
+
+Le paquet natif x64 et l’installateur CyInstaller `.run` ont été testés sur Ubuntu 22.04.5 et 24.04.5. Python est intégré. Rendez le fichier exécutable avec `chmod +x CyAICodex-0.10.0-linux-x64-setup.run`, puis lancez-le. [Télécharger le setup Linux hors ligne](https://github.com/MrMybal/CyAICodex/releases/download/v0.10.0/CyAICodex-0.10.0-linux-x64-setup.run).
+
+Le programme s’installe dans `~/.local/opt/CyAICodex` et la bibliothèque utilise `$XDG_DATA_HOME/CyAICodex/data` (normalement `~/.local/share/CyAICodex/data`). Les clés utilisent le trousseau Secret Service déverrouillé. L’icône X11 nécessite une zone de notification compatible ; `--headless --no-open` fonctionne sans bureau. Wayland, les autres distributions et ARM ne sont pas validés. Voir le [manuel Linux](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/linux), les [commandes de compilation](.cyinstaller/README.md#linux-builds) et le [rapport de validation](.cyinstaller/VALIDATION.md).
+
+Avec le moteur CyInstaller 0.1.0 fourni sous Linux, utilisez un chemin sans caractères accentués ; les emplacements personnalisés avec espaces sont pris en charge. Les mises à jour conservent le dossier des installations existantes.
+
+### Version Windows publiée
+
+La version 0.10.0 fournit les paquets Windows et Linux x64. Les nouvelles installations proposent un dossier nommé **CyAICodex** et permettent de choisir un autre emplacement accessible en écriture. Cette correction du paquetage conserve la version et les binaires validés.
+
 L’installateur publié cible **Windows x64**. L’environnement Python nécessaire est inclus. Node.js sert uniquement à générer la documentation ; aucun des deux ne doit être installé séparément pour utiliser cette version.
 
-1. [Téléchargez CyAICodex-Setup-0.9.1.exe](https://github.com/MrMybal/CyAICodex/releases/download/v0.9.1/CyAICodex-Setup-0.9.1.exe). Les [notes et empreintes SHA-256](https://github.com/MrMybal/CyAICodex/releases/tag/v0.9.1) l’accompagnent.
-2. Lancez l’installateur. Il propose un raccourci sur le bureau et le démarrage avec Windows.
+1. [Téléchargez CyAICodex-0.10.0-win-x64-setup.exe](https://github.com/MrMybal/CyAICodex/releases/download/v0.10.0/CyAICodex-0.10.0-win-x64-setup.exe). Les [notes et empreintes SHA-256](https://github.com/MrMybal/CyAICodex/releases/tag/v0.10.0) l’accompagnent.
+2. Lancez l’installateur. Il propose `%LOCALAPPDATA%\Programs\CyAICodex` et permet de choisir un autre dossier avec les permissions nécessaires. Le raccourci sur le bureau et le démarrage à l’ouverture de session sont facultatifs.
 3. Ouvrez **CyAICodex** depuis Démarrer, le raccourci ou l’icône verte CY avec un livre, puis configurez les clients souhaités dans **Connexions**.
 
 Changez la langue dans **FR / EN** ou **Paramètres > Langue de l’application**. Les préférences déjà enregistrées sont conservées ; vos Skills et descriptions d’images ne sont pas traduits automatiquement.
@@ -76,7 +90,7 @@ Fermer le navigateur laisse le serveur actif. Le menu de l’icône permet de le
 
 Votre bibliothèque installée se trouve dans `%LOCALAPPDATA%\CyAICodex\data` et reste conservée après désinstallation. Pour une sauvegarde complète, arrêtez l’application et copiez tout ce dossier ; l’export JSON contient uniquement les Skills et leur classement. La [sauvegarde et restauration](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/backup) explique aussi le chiffrement lié au compte Windows et la migration d’une version portable.
 
-**Paramètres > Mises à jour** vérifie les releases GitHub automatiquement si l’option est active ; l’installation reste une action distincte. Un dépôt privé peut utiliser les identifiants Git locaux ou un jeton limité au dépôt. Les requêtes de l’assistant transmettent conversation et références sélectionnées au fournisseur choisi. La page [droits et confidentialité](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/permissions) détaille ces réglages.
+**Paramètres > Mises à jour** vérifie les releases GitHub automatiquement si l’option est active ; l’installation reste une action distincte. À partir de la 0.10.0, CyInstaller utilise les releases publiques signées, sans identifiants Git ni jeton utilisateur. Pour le premier basculement, sauvegardez la bibliothèque, désinstallez l’ancien programme s’il occupe la cible, puis lancez le setup hors ligne de confiance. Une installation gérée garde son dossier enregistré ; le [changement d’emplacement pris en charge](.CyDocBuild/manual/fr/updates.md) passe par une désinstallation/réinstallation avec conservation des données. Les requêtes de l’assistant transmettent conversation et références sélectionnées au fournisseur choisi. La page [droits et confidentialité](https://mrmybal.github.io/CyAICodex/Documentation.html#/fr/permissions) détaille ces réglages.
 
 ## Skill Agent pour Codex et Claude
 
@@ -89,7 +103,7 @@ Depuis les sources, lancez `pwsh -File .\integrations\skills\Install-Skill.ps1 -
 <details>
 <summary>Compiler ou lancer depuis les sources</summary>
 
-Utilisez **Windows x64, Python 3.11+, Node.js 22+ et npm**. Git récupère les sources. Inno Setup 6 est nécessaire pour produire l’installateur. Les dépendances Python sont figées dans [requirements.lock.txt](requirements.lock.txt) ; celles de la documentation dans [.CyDocBuild/package-lock.json](.CyDocBuild/package-lock.json).
+Utilisez **Windows x64, Python 3.11+, Node.js 22+ et npm**. Git récupère les sources. Un moteur CyInstaller 0.1.0 de confiance et une clé de signature hors dépôt sont nécessaires pour produire l’installateur. Les dépendances Python sont figées dans [requirements.lock.txt](requirements.lock.txt) ; celles de la documentation dans [.CyDocBuild/package-lock.json](.CyDocBuild/package-lock.json).
 
 ```powershell
 git clone https://github.com/MrMybal/CyAICodex.git
@@ -106,10 +120,10 @@ Pour l’exécutable et l’installateur Windows :
 
 ```powershell
 .\Build-App.ps1
-.\Build-Installer.ps1
+.\Build-Installer.ps1 -EnginePath 'C:\tools\CyInstaller' -SigningKey 'C:\private\CyAICodex\publisher.key'
 ```
 
-`Build-Installer.ps1` lance aussi le build de l’application ; il peut être utilisé seul. Si Inno Setup est installé ailleurs que dans les emplacements habituels, indiquez le chemin du compilateur avec `-Iscc`. L’application est produite dans `dist/CyAICodex/` et l’installateur dans `dist/`.
+`Build-Installer.ps1` lance aussi le build applicatif ; `-SkipAppBuild` le réutilise. Les paquets signés sont produits dans `dist/releases/v0.10.0/`. Fournissez `-Previous chemin/update.json` pour les releases suivantes. Voir le [guide d’intégration et de génération](.cyinstaller/README.md).
 
 La génération documentaire active uniquement le module image de CyDoc ; les schémas sont compilés en SVG et Three.js n’est pas installé. Les [instructions de génération documentaire](.CyDocBuild/README.md) décrivent régénération et traductions. Les clients CLI et modèles locaux s’installent séparément ; ils ne sont pas inclus dans CyAICodex. [Install-Clients.ps1](Install-Clients.ps1) permet d’installer les versions figées de Claude Code et OpenCode via npm.
 
@@ -130,19 +144,19 @@ CyAICodex utilise la [GNU Affero General Public License, version 3 uniquement](L
 | [MCP Python SDK 1.30.0](https://github.com/modelcontextprotocol/python-sdk) | [MIT](https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/LICENSE) | Transports serveur et clients MCP à l’exécution. |
 | [FastAPI 0.141.1](https://github.com/fastapi/fastapi) | [MIT](https://github.com/fastapi/fastapi/blob/0.141.1/LICENSE) | Interface HTTP locale de l’application. |
 | [Uvicorn 0.52.4](https://github.com/Kludex/uvicorn) | [BSD-3-Clause](https://github.com/Kludex/uvicorn/blob/0.52.4/LICENSE.md) | Serveur ASGI local. |
-| [HTTPX 0.28.1](https://github.com/encode/httpx) | [BSD-3-Clause](https://github.com/encode/httpx/blob/0.28.1/LICENSE.md) | Requêtes HTTP des fournisseurs, de MCP et des mises à jour. |
+| [HTTPX 0.28.1](https://github.com/encode/httpx) | [BSD-3-Clause](https://github.com/encode/httpx/blob/0.28.1/LICENSE.md) | Requêtes HTTP des fournisseurs et du MCP. |
 | [Pydantic 2.13.5](https://github.com/pydantic/pydantic) | [MIT](https://github.com/pydantic/pydantic/blob/v2.13.5/LICENSE) | Validation des fiches et requêtes. |
 | [Pillow 12.3.0](https://github.com/python-pillow/Pillow) | [MIT-CMU](https://github.com/python-pillow/Pillow/blob/12.3.0/LICENSE) | Images, aperçus et icône Windows ; les codecs inclus conservent leurs notices. |
 | [pystray 0.19.5](https://github.com/moses-palmer/pystray) | [LGPL-3.0](https://github.com/moses-palmer/pystray/blob/v0.19.5/COPYING.LGPL) | Intégration à la zone de notification Windows. |
 | [pywin32 312](https://github.com/mhammond/pywin32) | [PSF et notices des composants](https://github.com/mhammond/pywin32/blob/b312/win32/License.txt) | Accès aux API Windows ; certains composants ont leurs propres conditions. |
 | [tomlkit 0.15.1](https://github.com/python-poetry/tomlkit) | [MIT](https://github.com/python-poetry/tomlkit/blob/0.15.1/LICENSE) | Lecture et modification des configurations client TOML prises en charge. |
 | [json5 0.15.0](https://github.com/dpranke/pyjson5) | [Apache-2.0 et notices des composants](https://github.com/dpranke/pyjson5/blob/v0.15.0/LICENSE) | Lecture des configurations client JSON5/JSONC ; les fichiers de mesure en amont ont leurs propres notices. |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](.CyDocBuild/vendor/LICENSE) | Lecteur du manuel et d’images embarqué, et génération documentaire. |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc/tree/9837f815cdaa67e3206f68e15d04f4700f040dbf) | [MIT](.CyDocBuild/vendor/LICENSE) | Lecteur du manuel et d’images embarqué, et génération documentaire. |
 | [marked 17.0.6](https://github.com/markedjs/marked) | [MIT](https://github.com/markedjs/marked/blob/v17.0.6/LICENSE.md) | Compilation Markdown lors de la génération. |
 | [PrismJS 1.30.0](https://github.com/PrismJS/prism) | [MIT](https://github.com/PrismJS/prism/blob/v1.30.0/LICENSE) | Coloration du code lors de la génération. |
 | [esbuild 0.25.12](https://github.com/evanw/esbuild) | [MIT](https://github.com/evanw/esbuild/blob/v0.25.12/LICENSE.md) | Assemblage des scripts documentaires lors du build. |
 | [PyInstaller 6.22.3](https://github.com/pyinstaller/pyinstaller) | [GPL-2.0-or-later et exception du lanceur](https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt) | Outil de packaging Windows et lanceur distribué. |
-| [Inno Setup 6](https://jrsoftware.org/isinfo.php) | [Inno Setup License](https://jrsoftware.org/files/is/license.txt) | Compilateur d’installateur Windows ; nécessaire uniquement pour les produire. |
+| [CyInstaller 0.1.0](https://github.com/MrMybal/CyInstaller) | [MIT et notices](packaging/licenses/CyInstaller) | Installateur et moteur de mise à jour signée embarqués. |
 | [pytest 9.1.1](https://github.com/pytest-dev/pytest) | [MIT](https://github.com/pytest-dev/pytest/blob/9.1.1/LICENSE) | Tests de développement, exclus de l’application distribuée. |
 
 Ce tableau présente les composants principaux, pas toutes les dépendances transitives. Conservez les notices complètes des licences et composants fournies avec les dépendances et la distribution ; la licence MIT de CyDoc ne remplace pas l’AGPL de CyAICodex. Les clients IA externes et services fournisseurs ont des conditions distinctes.

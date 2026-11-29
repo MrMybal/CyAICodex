@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from .local_clients import run_client
+from .local_clients import run_client, executable_path
 
 
 CONNECTORS = {
@@ -62,7 +62,7 @@ def save_configuration(store, identifier, data):
     updated = {**current, **{k: data[k].strip() for k in ('path', 'url', 'model') if k in data}}
     if info['kind'] == 'cli' and updated['path']:
         path = Path(updated['path'])
-        if not path.is_file() or path.suffix.lower() != '.exe':
+        if not executable_path(path):
             raise ValueError('Le chemin du client doit désigner un fichier .exe existant.')
     if info['kind'] == 'http':
         updated['url'] = endpoint(identifier, updated['url'])
@@ -85,7 +85,7 @@ def command(store, identifier):
     override = configuration(store, identifier)['path']
     if override:
         path = Path(override)
-        if path.is_file() and path.suffix.lower() == '.exe':
+        if executable_path(path):
             return [str(path)]
         raise ValueError('Le chemin du client doit désigner un fichier .exe existant.')
     candidates = []
@@ -93,7 +93,8 @@ def command(store, identifier):
         found = shutil.which(name + '.exe') or shutil.which(name)
         if found:
             candidates.append(Path(found))
-        candidates.extend([Path.home()/'.local/bin'/(name+'.exe'), Path.home()/('.'+name)/'bin'/(name+'.exe')])
+        suffix = '.exe' if os.name == 'nt' else ''
+        candidates.extend([Path.home()/'.local/bin'/(name+suffix), Path.home()/('.'+name)/'bin'/(name+suffix)])
     candidates.extend(Path(os.path.expandvars(p)) for p in info['paths'])
     for path in candidates:
         if path.is_file() and path.suffix.lower() not in {'.cmd', '.bat', '.ps1'}:
@@ -152,6 +153,9 @@ def launch(store, identifier):
     argv = command(store, identifier)
     workspace = store.folder / 'cli-workspaces' / identifier
     workspace.mkdir(parents=True, exist_ok=True)
+    if os.name != 'nt':
+        from .local_clients import launch_terminal
+        return launch_terminal(argv, workspace)
     script = '& ' + ' '.join("'" + arg.replace("'", "''") + "'" for arg in argv)
     encoded = base64.b64encode(script.encode('utf-16le')).decode()
     # Explicit user action opens the client's own interactive sign-in interface.

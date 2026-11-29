@@ -1,3 +1,4 @@
+import os
 """Public onboarding instructions: no credentials, user paths or library content."""
 from typing import Literal
 from . import __version__
@@ -79,6 +80,8 @@ This guide lets an AI explain setup to the user. Ask which application they use 
     selected = list(NAMES) if client == 'all' else [client]
     sections = [f'## {NAMES[key]}\n\n{automatic if key in ("codex", "claude_desktop", "opencode") else manual}\n' for key in selected]
     markdown = intro + '\n' + '\n'.join(sections) + '\n' + ending
+    if os.name != 'nt':
+        markdown = markdown.replace('Windows installer', 'Linux .run installer').replace('Windows notification-area icon', 'notification-area icon or installed launcher').replace('CyAICodex.exe', 'CyAICodex').replace('installateur Windows', 'installateur Linux .run').replace('icône Windows', 'icône de notification ou le lanceur installé')
     markdown += f'\nCyAICodex {__version__}\n\nMCP: {url}/mcp\n\nDiscovery: {url}/mcp-info\n\nRelease: https://github.com/MrMybal/CyAICodex/releases/latest\n'
     return {'name': 'CyAICodex', 'version': __version__, 'client': client, 'language': language,
             'clients': selected, 'mcp_url': url + '/mcp', 'guide_url': url + f'/mcp-guide?client={client}&lang={language}',

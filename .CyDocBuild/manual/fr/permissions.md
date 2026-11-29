@@ -4,11 +4,13 @@ title: Autorisations, jetons et confidentialité
 description: Choisir les droits, gérer les jetons et comprendre la confidentialité.
 section: Connexions
 order: 9
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
 parent: mcp
+kind: guide
+previous: mcp
+next: manual-setup
 ---
-
 
 ## Choisir le niveau d’accès {#content}
 

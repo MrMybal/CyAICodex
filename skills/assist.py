@@ -1,5 +1,6 @@
 """Provider adapters. API credentials are encrypted by Windows DPAPI."""
 import asyncio
+from .compat import timeout as operation_timeout
 import base64
 import ctypes
 import json
@@ -12,11 +13,15 @@ from pathlib import Path
 import httpx
 from . import __version__
 from .local_clients import client_command, run_client, ollama_url
+from .runtime import child_environment
 
 
 def protect(value: str, decrypt=False):
     if os.name != "nt":
-        raise ValueError("Le stockage de clés nécessite Windows (DPAPI).")
+        from .secrets import protect_linux
+        return protect_linux(value, decrypt)
+    if decrypt and value.startswith("secretservice:"):
+        raise ValueError("This credential belongs to Linux. Connect the provider again on Windows.")
     from ctypes import wintypes
 
     class Blob(ctypes.Structure):
@@ -61,7 +66,7 @@ class CodexLogin:
                 self.proc = await asyncio.create_subprocess_exec(
                     codex_executable(self.store), "app-server", stdin=asyncio.subprocess.PIPE,
                     stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+                    env=child_environment(), creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
                 await self._request("initialize", {"clientInfo": {"name": "cyaicodex", "version": __version__}})
                 self.proc.stdin.write(b'{"method":"initialized","params":{}}\n')
                 await self.proc.stdin.drain()
@@ -71,7 +76,7 @@ class CodexLogin:
         self.seq += 1
         self.proc.stdin.write((json.dumps({"id": self.seq, "method": method, "params": params})+"\n").encode())
         await self.proc.stdin.drain()
-        async with asyncio.timeout(30):
+        async with operation_timeout(30):
             while True:
                 line = await self.proc.stdout.readline()
                 if not line:
@@ -95,7 +100,7 @@ async def codex_answer(prompt, model, folder, image_paths=(), store=None):
             args.extend(["--image", str(image_path)])
         proc = await asyncio.create_subprocess_exec(*args, "-", stdin=asyncio.subprocess.PIPE,
                     stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+                    env=child_environment(), creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         try:
             await asyncio.wait_for(proc.communicate(prompt.encode()), timeout=180)
         finally:

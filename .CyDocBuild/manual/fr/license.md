@@ -5,8 +5,11 @@ description: Comprendre la licence AGPL v3 et les mentions des composants tiers.
 section: Assistance
 parent: about
 order: 220
-revision: 1
-sourceRevision: 1
+revision: 3
+sourceRevision: 3
+kind: guide
+previous: about
+next: ""
 ---
 
 ## Licence de l’application {#license-text}
@@ -16,3 +19,5 @@ CyAICodex est maintenu par Cyberalien et distribué sous **GNU AGPL version 3 un
 Le texte original complet se trouve dans `DocData/assets/LICENSE.txt` à côté de ce lecteur. L’installateur place aussi `LICENSE` à côté de l’application. Ce résumé ne remplace pas le texte juridique.
 
 CyDoc est un composant distinct sous licence MIT ; sa notice accompagne le lecteur. Les autres dépendances conservent leurs propres licences.
+
+CyInstaller est un composant distinct sous licence MIT. Sa licence complète et les notices de ses composants sont installées dans `licenses/CyInstaller/` à côté de l’exécutable.

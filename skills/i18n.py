@@ -1,6 +1,7 @@
 """UI translations only: never translate stored methods or image metadata."""
 import html
 import json
+import os
 import re
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -75,7 +76,10 @@ class TranslatedHTML(HTMLParser):
 
 def render_index(lang):
     parser = TranslatedHTML(lang)
-    parser.feed((WEB / 'index.html').read_text(encoding='utf-8'))
+    source = (WEB / 'index.html').read_text(encoding='utf-8')
+    if os.name != 'nt':
+        source = source.replace('data-help-page="windows"', 'data-help-page="linux"')
+    parser.feed(source)
     return ''.join(parser.parts)
 
 

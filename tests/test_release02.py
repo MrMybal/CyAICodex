@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import json
+import sys
 from io import BytesIO
 
 import httpx
@@ -70,6 +71,7 @@ def test_optional_local_access_and_revocation_remain_scoped(tmp_path):
         assert rpc(c,None,'get_context',{}).status_code==401
 
 
+@pytest.mark.skipif(sys.platform != 'win32', reason='Windows Codex installation layout')
 def test_codex_discovery_without_path(monkeypatch,tmp_path):
     monkeypatch.setattr(local_clients.shutil,'which',lambda _:None)
     monkeypatch.setenv('LOCALAPPDATA',str(tmp_path))

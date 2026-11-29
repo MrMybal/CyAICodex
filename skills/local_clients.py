@@ -1,5 +1,6 @@
 """Local client discovery works even with Explorer's stale PATH."""
 import asyncio
+from .compat import timeout as operation_timeout
 import json
 import os
 import shutil
@@ -8,20 +9,23 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import httpx
+from .runtime import child_environment
 
 
 def client_command(name, store=None):
     override = store.setting(name + '_path') if store else ''
     if override:
         path = Path(override)
-        if path.is_file() and path.suffix.lower() == '.exe':
+        if executable_path(path):
             return [str(path)]
-        raise ValueError(f'Le chemin configuré pour {name} doit désigner un fichier .exe existant.')
+        raise ValueError(f'Le chemin configuré pour {name} doit désigner un exécutable existant.')
     executable_name = 'claude' if name == 'claude_code' else name
     home = Path.home()
     local = Path(os.environ.get('LOCALAPPDATA', home / 'AppData/Local'))
     roaming = Path(os.environ.get('APPDATA', home / 'AppData/Roaming'))
     candidates = []
+    if os.name != 'nt':
+        candidates += [home / '.local/bin' / executable_name, home / ('.'+executable_name) / 'bin' / executable_name]
     if name == 'codex':
         candidates += sorted((local / 'OpenAI/Codex/bin').glob('*/codex.exe'), key=lambda p: p.stat().st_mtime, reverse=True)
     candidates += [home / '.local/bin' / (executable_name+'.exe'), home / ('.'+executable_name) / 'bin' / (executable_name+'.exe'),
@@ -59,7 +63,7 @@ def ollama_url(store):
 
 
 async def run_client(args, text='', cwd=None, env=None, timeout=180):
-    process = await asyncio.create_subprocess_exec(*args, cwd=cwd, env=env,
+    process = await asyncio.create_subprocess_exec(*args, cwd=cwd, env=child_environment(env),
         stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
         creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0,
         limit=32 * 1024 * 1024)
@@ -85,7 +89,7 @@ async def run_client(args, text='', cwd=None, env=None, timeout=180):
     tasks = [asyncio.create_task(read_bounded(process.stdout, True)),
              asyncio.create_task(read_bounded(process.stderr, False)), asyncio.create_task(write_input())]
     try:
-        async with asyncio.timeout(timeout):
+        async with operation_timeout(timeout):
             out, _, _ = await asyncio.gather(*tasks)
             await process.wait()
     except asyncio.TimeoutError:
@@ -144,8 +148,24 @@ def launch_login(provider, store):
     command = client_command(provider, store)
     command += ['auth', 'login']
     # A terminal is intentional here: the user clicked the interactive sign-in button.
+    if os.name != 'nt':
+        return launch_terminal(command)
     script = '& ' + ' '.join("'"+arg.replace("'", "''")+"'" for arg in command)
     import base64
     encoded = base64.b64encode(script.encode('utf-16le')).decode()
     subprocess.Popen(['powershell.exe', '-NoProfile', '-NoExit', '-EncodedCommand', encoded],
                      creationflags=subprocess.CREATE_NEW_CONSOLE)
+
+
+def executable_path(path):
+    path = Path(path)
+    return path.is_file() and (path.suffix.lower() == '.exe' if os.name == 'nt' else os.access(path, os.X_OK))
+
+
+def launch_terminal(argv, cwd=None):
+    """Explicit sign-in action: start an installed terminal with an argument array."""
+    for terminal, prefix in [('x-terminal-emulator',['-e']),('gnome-terminal',['--']),('konsole',['-e']),('xterm',['-e'])]:
+        executable=shutil.which(terminal)
+        if executable:
+            return subprocess.Popen([executable,*prefix,*argv],cwd=cwd,env=child_environment(),start_new_session=True)
+    raise ValueError('No terminal is installed. Sign in with the client CLI in your terminal, then check again.')

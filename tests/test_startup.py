@@ -1,4 +1,5 @@
 import sys
+import pytest
 from contextlib import nullcontext
 from types import SimpleNamespace
 
@@ -7,6 +8,7 @@ from skills import startup
 from skills.server import create_app
 
 
+@pytest.mark.skipif(sys.platform != 'win32', reason='Windows Run registry')
 def test_startup_is_idempotent_and_preserves_launch_options(monkeypatch, tmp_path):
     values = {}
     def read(key, name):
@@ -35,11 +37,11 @@ def test_startup_is_idempotent_and_preserves_launch_options(monkeypatch, tmp_pat
 
 def test_startup_api_is_authenticated_and_sets_explicit_state(monkeypatch, tmp_path):
     state = {'enabled':False}
-    def save(enabled, port, folder):
+    def save(enabled, port, folder, engine=None):
         assert port == 8765 and folder == tmp_path
         state['enabled'] = enabled
         return enabled
-    monkeypatch.setattr('skills.server.startup_enabled', lambda:state['enabled'])
+    monkeypatch.setattr('skills.server.startup_enabled', lambda engine=None:state['enabled'])
     monkeypatch.setattr('skills.server.set_startup', save)
     app = create_app(tmp_path)
     with TestClient(app, base_url='http://127.0.0.1:8765') as client:
@@ -55,5 +57,6 @@ def test_frozen_startup_points_to_executable(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, 'frozen', True, raising=False)
     monkeypatch.setattr(sys, 'executable', str(executable))
     command = startup.startup_command(8765, tmp_path / 'data')
-    assert command.startswith('"'+str(executable)+'" --no-open')
+    assert command.startswith('"'+str(executable)+'" ')
+    assert '--no-open' in command
     assert 'pythonw' not in command and 'run.py' not in command

@@ -30,9 +30,10 @@ pystray==0.19.5
 pytest==9.1.1
 python-dotenv==1.2.3
 python-multipart==0.0.32
-pywin32==312
+pywin32==312; sys_platform == "win32"
 referencing==0.37.0
-rpds-py==2026.6.3
+rpds-py==2026.6.3; python_version >= "3.11"
+rpds-py==0.30.0; python_version < "3.11"
 six==1.17.0
 sse-starlette==3.4.11
 starlette==1.6.0
@@ -42,3 +43,8 @@ uvicorn==0.52.4
 
 tomlkit==0.15.1
 json5==0.15.0
+
+keyring==25.7.0; sys_platform == "linux"
+python-xlib==0.33; sys_platform == "linux"
+
+async-timeout==5.0.1; python_version < "3.11"

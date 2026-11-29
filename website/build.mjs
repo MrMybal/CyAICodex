@@ -22,7 +22,8 @@ const report=JSON.parse(await readFile(join(root,'Documentation/DocData/translat
 const version=(await readFile(join(root,'skills/__init__.py'),'utf8')).match(/__version__ = "([^"]+)"/)[1];
 if(manifest.version!==version)throw Error('Rebuild the application manual: version mismatch.');
 if(report.missing.length||report.outdated.length||report.untracked.length)throw Error('The manual needs current English/French translations.');
-if(!copy.en['hero.status'].includes(version)||!destinations.download.includes('/v'+version+'/'))throw Error('Update showcase version and verified download destination.');
+const publishedVersion=destinations.release.match(/\/tag\/v([^/]+)$/)?.[1];
+if(!publishedVersion||!copy.en['hero.status'].includes(publishedVersion)||!destinations.download.includes('/v'+publishedVersion+'/'))throw Error('Update showcase version and verified download destination.');
 if(JSON.stringify(Object.keys(copy.en).sort())!==JSON.stringify(Object.keys(copy.fr).sort()))throw Error('Translation keys differ.');
 for(const [lang,strings] of Object.entries(copy))for(const [key,value] of Object.entries(strings))if(typeof value!=='string'||!value.trim())throw Error('Empty translation: '+lang+'/'+key);
 

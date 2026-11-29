@@ -5,7 +5,10 @@ description: Payload fields, scope rules and versioned record formats.
 section: Reference / Public API
 parent: tools
 order: 220
-revision: 1
+revision: 2
+kind: api
+previous: tools
+next: ""
 ---
 
 ## Shared payload rules {#content}

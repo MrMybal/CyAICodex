@@ -26,7 +26,7 @@
   };
   function report(error) {
     const status=document.getElementById('help-launch-status');
-    const text=error?.message||(french?'Ouvrez Documentation depuis l’icône Windows.':'Open Documentation from the Windows tray.');
+    const text=error?.message||(french?'Ouvrez Documentation depuis l’icône de notification.':'Open Documentation from the notification icon.');
     if(status)status.textContent=text;
     else if(typeof window.notify==='function')window.notify(text);
     else {const notice=document.getElementById('notice');if(notice){notice.hidden=false;notice.textContent=text;}}

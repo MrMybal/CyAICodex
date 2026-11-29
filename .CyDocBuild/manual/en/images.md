@@ -4,9 +4,12 @@ title: Image references and preservation rules
 description: Import originals and describe what future edits must preserve.
 section: Library
 order: 6
-revision: 2
+revision: 3
+kind: guide
+parent: skills
+previous: skills
+next: example-workflow
 ---
-
 
 ## Import a reference {#content}
 

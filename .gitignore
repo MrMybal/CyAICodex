@@ -39,3 +39,5 @@ CyAICodex-MCP.exe
 /.CyDocBuild/internal/
 /.CyDocBuild/.generated/
 /Documentation/
+
+.venv-linux/

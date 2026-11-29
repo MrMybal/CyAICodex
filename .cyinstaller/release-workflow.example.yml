@@ -1,0 +1,41 @@
+# INACTIVE EXAMPLE: do not move into .github/workflows until the engine's
+# v0.1.0 release, @v1 workflow ref and private cross-repo download access exist.
+name: Signed application release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: pwsh
+        run: |
+          python -m venv .venv
+          ./.venv/Scripts/python.exe -m pip install -r requirements.lock.txt
+          ./Build-App.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-win-x64
+          path: dist/CyAICodex
+          if-no-files-found: error
+  package:
+    needs: build
+    permissions:
+      contents: write
+    uses: MrMybal/CyInstaller/.github/workflows/package.yml@v1
+    with:
+      artifact: app-win-x64
+      cyinstaller_version: '0.1.0'
+      websetup: true
+      draft: true
+    secrets:
+      CYINSTALLER_SIGNING_KEY: ${{ secrets.CYINSTALLER_SIGNING_KEY }}

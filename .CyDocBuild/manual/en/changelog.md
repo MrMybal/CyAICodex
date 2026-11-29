@@ -3,13 +3,22 @@ id: changelog
 title: Changelog
 section: Daily use
 order: 270
-revision: 3
+revision: 6
 description: User-visible changes in released versions.
 parent: updates
+kind: guide
+previous: updates
+next: ""
 ---
 
-
 ## Released versions {#content}
+
+## 0.10.0 {#v0-10-0}
+
+- Adopt CyInstaller signed releases, update windows, startup confirmation and rollback.
+- Preserve the existing library and migrate from the legacy installer through a trusted offline setup after preparing an occupied destination.
+- Propose the CyAICodex folder, allow another installation location and document data-preserving relocation without renaming managed installations.
+- Include the updated CyDoc 0.2.0 English/French manual while reusing the validated application binaries.
 
 ## 0.9.1 {#v0-9-1}
 

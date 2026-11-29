@@ -4,10 +4,12 @@ title: Créer et classer les Skills
 description: Rédiger, classer, publier ou archiver des instructions réutilisables.
 section: Bibliothèque
 order: 2
-revision: 2
-sourceRevision: 2
+revision: 3
+sourceRevision: 3
+kind: guide
+previous: quick-start
+next: projects
 ---
-
 
 ## Rédiger un Skill {#content}
 

@@ -13,8 +13,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>AGPL-3.0-only</strong></a></p>
-      <p><sub>Version</sub><br><a href="CHANGELOG.md"><strong>0.9.1</strong></a><br><strong>BETA</strong></p>
-      <p><a href="https://github.com/MrMybal/CyAICodex/releases/download/v0.9.1/CyAICodex-Setup-0.9.1.exe"><strong>Download</strong></a><br><sub>Windows x64 · installer</sub></p>
+      <p><sub>Version</sub><br><a href="CHANGELOG.md"><strong>0.10.0</strong></a><br><strong>BETA</strong></p>
+      <p><a href="https://github.com/MrMybal/CyAICodex/releases/download/v0.10.0/CyAICodex-0.10.0-win-x64-setup.exe"><strong>Download</strong></a><br><sub>Windows x64 · installer</sub></p>
     </td>
   </tr>
 </table>
@@ -24,7 +24,7 @@
 
 A shared local library of reusable Skills and image references for people working with several AI clients or projects. Write a procedure once, organize it by project, and make the same published resources available through MCP.
 
-> **BETA · 0.9.1**
+> **BETA · 0.10.0**
 >
 > A Windows build is available for testing and feedback before stable availability. Read the [changes and documented limitations](CHANGELOG.md) before installing or updating.
 
@@ -55,19 +55,33 @@ A project connection can include that project, its type and global resources. Ot
 - **Scoped MCP access:** published resources only, named connections, revocable tokens and per-connection write permissions.
 - **Image references:** preserved originals, visual previews and versioned usage instructions; an image variant is a new resource.
 - **Integrated assistant:** local clients, local model servers and API providers; turn a reviewed answer into a draft Skill before saving.
-- **Windows integration:** tray controls, optional startup at user sign-in and updates from GitHub releases with installer size/digest checks.
+- **Windows integration:** tray controls, optional startup at user sign-in and signed CyInstaller updates from GitHub releases.
 - **English and French:** English by default, saved language preferences and an illustrated CyDoc manual with search, themes, F1 and contextual help.
 
 The [full manual](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/welcome) covers setup, providers, permissions, backups and the public MCP API. The same reader is installed at `Documentation/Documentation.html` with its `DocData/` folder; reading it requires no server or Internet connection.
+
+[Quick start](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/quick-start) · [Sharing tutorial](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/example-workflow) · [Reader controls](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/language/reader). The CyDoc 0.2.0 reader provides Previous/Next learning paths, search destinations within sections and enlargable diagrams with text alternatives.
 
 ---
 
 ## Installation
 
+Version 0.10.0 provides Windows and Linux x64 packages. New installations propose a folder named **CyAICodex**, and the installer lets you choose another writable location. The application version and validated binaries are unchanged by this packaging correction.
+
+### Linux 0.10.0 preview
+
+Native x64 builds and the CyInstaller `.run` installer were tested on Ubuntu 22.04.5 and 24.04.5. Python is bundled. Make the offline setup executable with `chmod +x CyAICodex-0.10.0-linux-x64-setup.run`, then run it. [Download the Linux offline setup](https://github.com/MrMybal/CyAICodex/releases/download/v0.10.0/CyAICodex-0.10.0-linux-x64-setup.run).
+
+The default program folder is `~/.local/opt/CyAICodex`; the library uses `$XDG_DATA_HOME/CyAICodex/data` (normally `~/.local/share/CyAICodex/data`). Linux credentials use an unlocked Secret Service keyring. The X11 tray needs a compatible notification area; `--headless --no-open` works without a desktop. Wayland, other distributions and ARM are not validated. See the [Linux manual](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/linux), [native build commands](.cyinstaller/README.md#linux-builds) and [validation report](.cyinstaller/VALIDATION.md).
+
+With the bundled CyInstaller 0.1.0 engine on Linux, use a path without accented characters; custom locations with spaces are supported. Existing installed folders are retained during updates.
+
+### Published Windows release
+
 The published installer is for **Windows x64**. The required Python runtime is bundled. Node.js is needed only to build the documentation; neither needs a separate installation to use this release.
 
-1. [Download CyAICodex-Setup-0.9.1.exe](https://github.com/MrMybal/CyAICodex/releases/download/v0.9.1/CyAICodex-Setup-0.9.1.exe). [Release notes and SHA-256 checksums](https://github.com/MrMybal/CyAICodex/releases/tag/v0.9.1) accompany it.
-2. Run the installer. It offers a desktop shortcut and startup with Windows.
+1. [Download CyAICodex-0.10.0-win-x64-setup.exe](https://github.com/MrMybal/CyAICodex/releases/download/v0.10.0/CyAICodex-0.10.0-win-x64-setup.exe). [Release notes and SHA-256 checksums](https://github.com/MrMybal/CyAICodex/releases/tag/v0.10.0) accompany it.
+2. Run the installer. It proposes `%LOCALAPPDATA%\Programs\CyAICodex` and lets you choose another folder with the necessary permissions. Desktop shortcut and login startup are optional.
 3. Open **CyAICodex** from the Start menu, shortcut or green CY book icon, then configure the clients you want in **Connections**.
 
 Use **FR / EN** or **Settings > App language** to change language. Existing language preferences are preserved; your own Skills and image descriptions are not automatically translated.
@@ -76,7 +90,7 @@ Closing the browser leaves the server running. Use the tray menu to reopen it or
 
 Your installed library is stored in `%LOCALAPPDATA%\CyAICodex\data` and survives uninstalling. For a complete backup, stop the app and copy that entire folder; the JSON export covers Skills and classification only. [Backup and restore](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/backup) also explains Windows-bound encrypted credentials and portable migration.
 
-**Settings > Updates** checks GitHub releases automatically when enabled; installation remains a separate action. Private repository access can use local Git credentials or a limited repository token. Assistant requests send the conversation and selected references to the chosen provider. [Permissions and privacy](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/permissions) explains these controls.
+**Settings > Updates** checks GitHub releases automatically when enabled; installation remains a separate action. Starting with 0.10.0, CyInstaller uses signed public releases without Git credentials or user tokens. For the first transition, preserve and back up the library, uninstall a legacy program occupying the chosen folder, then run the trusted offline setup. Existing managed installations keep their recorded folder; [supported relocation](.CyDocBuild/manual/en/updates.md) uses data-preserving uninstall/reinstall. Assistant requests send the conversation and selected references to the chosen provider. [Permissions and privacy](https://mrmybal.github.io/CyAICodex/Documentation.html#/en/permissions) explains these controls.
 
 ## Agent Skill for Codex and Claude
 
@@ -89,7 +103,7 @@ From a source checkout, run `pwsh -File .\integrations\skills\Install-Skill.ps1 
 <details>
 <summary>Build or run from the source checkout</summary>
 
-Use **Windows x64, Python 3.11+, Node.js 22+ and npm**. Git retrieves the source. Inno Setup 6 is needed to produce the installer. Python dependencies are pinned in [requirements.lock.txt](requirements.lock.txt); documentation dependencies are pinned in [.CyDocBuild/package-lock.json](.CyDocBuild/package-lock.json).
+Use **Windows x64, Python 3.11+, Node.js 22+ and npm**. Git retrieves the source. A trusted CyInstaller 0.1.0 engine and an external publisher signing key are needed to produce the installer. Python dependencies are pinned in [requirements.lock.txt](requirements.lock.txt); documentation dependencies are pinned in [.CyDocBuild/package-lock.json](.CyDocBuild/package-lock.json).
 
 ```powershell
 git clone https://github.com/MrMybal/CyAICodex.git
@@ -106,10 +120,10 @@ For the Windows executable and installer:
 
 ```powershell
 .\Build-App.ps1
-.\Build-Installer.ps1
+.\Build-Installer.ps1 -EnginePath 'C:\tools\CyInstaller' -SigningKey 'C:\private\CyAICodex\publisher.key'
 ```
 
-`Build-Installer.ps1` also runs the application build; it can be used on its own. If Inno Setup is outside its usual location, supply the compiler path with `-Iscc`. The application is written to `dist/CyAICodex/` and the installer to `dist/`.
+`Build-Installer.ps1` also builds the app; `-SkipAppBuild` reuses it. Signed packages are written to `dist/releases/v0.10.0/`. Supply `-Previous path/update.json` for subsequent releases. See the [integration and release guide](.cyinstaller/README.md).
 
 The documentation build includes only CyDoc's image module; diagrams compile to SVG and Three.js is not installed. [Documentation build instructions](.CyDocBuild/README.md) describe regeneration and translations. Client CLIs and local models are separate installations, not bundled with CyAICodex. [Install-Clients.ps1](Install-Clients.ps1) can install the pinned Claude Code and OpenCode clients through npm.
 
@@ -130,19 +144,19 @@ CyAICodex uses the [GNU Affero General Public License, version 3 only](LICENSE) 
 | [MCP Python SDK 1.30.0](https://github.com/modelcontextprotocol/python-sdk) | [MIT](https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/LICENSE) | MCP server and client transports at runtime. |
 | [FastAPI 0.141.1](https://github.com/fastapi/fastapi) | [MIT](https://github.com/fastapi/fastapi/blob/0.141.1/LICENSE) | Local application HTTP interface. |
 | [Uvicorn 0.52.4](https://github.com/Kludex/uvicorn) | [BSD-3-Clause](https://github.com/Kludex/uvicorn/blob/0.52.4/LICENSE.md) | Local ASGI server. |
-| [HTTPX 0.28.1](https://github.com/encode/httpx) | [BSD-3-Clause](https://github.com/encode/httpx/blob/0.28.1/LICENSE.md) | Provider, MCP and update HTTP requests. |
+| [HTTPX 0.28.1](https://github.com/encode/httpx) | [BSD-3-Clause](https://github.com/encode/httpx/blob/0.28.1/LICENSE.md) | Provider and MCP HTTP requests. |
 | [Pydantic 2.13.5](https://github.com/pydantic/pydantic) | [MIT](https://github.com/pydantic/pydantic/blob/v2.13.5/LICENSE) | Validation of records and requests. |
 | [Pillow 12.3.0](https://github.com/python-pillow/Pillow) | [MIT-CMU](https://github.com/python-pillow/Pillow/blob/12.3.0/LICENSE) | Images, previews and the tray icon; bundled codecs retain their notices. |
 | [pystray 0.19.5](https://github.com/moses-palmer/pystray) | [LGPL-3.0](https://github.com/moses-palmer/pystray/blob/v0.19.5/COPYING.LGPL) | Windows notification-area integration. |
 | [pywin32 312](https://github.com/mhammond/pywin32) | [PSF / component notices](https://github.com/mhammond/pywin32/blob/b312/win32/License.txt) | Windows bindings; individual components have their own terms. |
 | [tomlkit 0.15.1](https://github.com/python-poetry/tomlkit) | [MIT](https://github.com/python-poetry/tomlkit/blob/0.15.1/LICENSE) | Read and update supported TOML client configuration. |
 | [json5 0.15.0](https://github.com/dpranke/pyjson5) | [Apache-2.0 + component notices](https://github.com/dpranke/pyjson5/blob/v0.15.0/LICENSE) | Read JSON5/JSONC client configuration; upstream benchmark files have separate notices. |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](.CyDocBuild/vendor/LICENSE) | Bundled manual reader, image viewer and documentation generation. |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc/tree/9837f815cdaa67e3206f68e15d04f4700f040dbf) | [MIT](.CyDocBuild/vendor/LICENSE) | Bundled manual reader, image viewer and documentation generation. |
 | [marked 17.0.6](https://github.com/markedjs/marked) | [MIT](https://github.com/markedjs/marked/blob/v17.0.6/LICENSE.md) | Build-time Markdown compilation. |
 | [PrismJS 1.30.0](https://github.com/PrismJS/prism) | [MIT](https://github.com/PrismJS/prism/blob/v1.30.0/LICENSE) | Build-time code highlighting. |
 | [esbuild 0.25.12](https://github.com/evanw/esbuild) | [MIT](https://github.com/evanw/esbuild/blob/v0.25.12/LICENSE.md) | Documentation script bundling during builds. |
 | [PyInstaller 6.22.3](https://github.com/pyinstaller/pyinstaller) | [GPL-2.0-or-later + bootloader exception](https://github.com/pyinstaller/pyinstaller/blob/v6.22.3/COPYING.txt) | Windows packaging tool and distributed bootloader. |
-| [Inno Setup 6](https://jrsoftware.org/isinfo.php) | [Inno Setup License](https://jrsoftware.org/files/is/license.txt) | Windows installer compiler; needed only to build installers. |
+| [CyInstaller 0.1.0](https://github.com/MrMybal/CyInstaller) | [MIT and component notices](packaging/licenses/CyInstaller) | Bundled installer and signed-update engine. |
 | [pytest 9.1.1](https://github.com/pytest-dev/pytest) | [MIT](https://github.com/pytest-dev/pytest/blob/9.1.1/LICENSE) | Development tests, excluded from the packaged application. |
 
 This table indexes the main components, not every transitive dependency. Retain the full license and component notices supplied with the dependencies and distribution; CyDoc's MIT license does not change CyAICodex's AGPL license. External AI clients and provider services have separate terms.

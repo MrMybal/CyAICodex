@@ -4,10 +4,12 @@ title: Language, keyboard and printing
 description: Choose a language and use search, keyboard navigation and reading tools.
 section: Start here
 order: 13
-revision: 2
+revision: 3
 parent: welcome
+kind: guide
+previous: welcome
+next: quick-start
 ---
-
 
 ## Choose the interface language {#content}
 
@@ -22,8 +24,12 @@ In the standalone manual, its EN / FR selector changes that view only, not your 
 
 ## Find and read a chapter {#reader}
 
-- Use the search field in the header or press **Ctrl+K**. Search spans this manual in the selected language. Select a result to open its chapter.
-- Expand a topic in the sidebar to see its child pages. Hover over or focus a title to read its full name and description.
-- Choose a theme from the theme selector. **My space** holds bookmarks and personal notes in this browser.
-- The reader remembers reading and sidebar positions when browser storage is available. Clearing browser data or moving the manual can reset these preferences.
-- Image controls appear on hover or keyboard focus. Enlarge within the reader, zoom, then press **Escape** to return. No system fullscreen is needed.
+- Use the header search or **Ctrl+K**. Results show the section path, an excerpt and, when available, the matching heading. Clear content-kind and code-language filters to widen the search. Manual search is separate from your library's search.
+- Expand topics in the tree to consult child pages. Hover over or focus a title to read its full name and description. The breadcrumb shows its place in the tree; Previous/Next follows the suggested reading path.
+- Use the contents list to reach a section. Switching language preserves the page and anchor when they exist in both editions.
+- Choose a theme from the selector. **My space** stores personal bookmarks and notes in this browser. These are not added to your Skill library.
+- Reading and tree positions are remembered when storage is available. Clearing browser data or moving the manual can reset these preferences; do not rely on these notes as the only copy of important work.
+- Image controls appear on hover, keyboard focus and touch screens. Enlarge within the reader, zoom, then press **Escape** to return.
+- Diagrams offer a text description of elements and connections and enlargement within the window. Use **Escape** or Close to return to the text; focus returns to the opening control.
+
+Search stores no history. Filters remain active while navigating in the open window. Print page applies to the selected chapter.

@@ -4,10 +4,12 @@ title: Permissions, tokens and privacy
 description: Choose read or write access, manage tokens and understand privacy.
 section: Connections
 order: 9
-revision: 2
+revision: 3
 parent: mcp
+kind: guide
+previous: mcp
+next: manual-setup
 ---
-
 
 ## Choose the access level {#content}
 

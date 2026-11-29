@@ -4,10 +4,12 @@ title: History and concurrent edits
 description: Read revisions and resolve conflicting edits without losing changes.
 section: Library
 order: 4
-revision: 2
+revision: 3
 parent: skills
+kind: guide
+previous: search
+next: example-workflow
 ---
-
 
 ## Review a saved revision {#content}
 

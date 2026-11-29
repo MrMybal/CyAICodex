@@ -1,0 +1,2 @@
+*.sh text eol=lf
+/.cyinstaller/hooks/finish-install-linux.cmd text eol=lf

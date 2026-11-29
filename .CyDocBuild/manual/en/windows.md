@@ -1,17 +1,20 @@
 ---
 id: windows
 title: Windows startup and daily use
-description: Start with Windows and keep the library available in the tray.
-section: Daily use
+description: Start at login and keep the library available in the tray.
+section: Start here
 order: 12
-revision: 2
+revision: 4
+kind: guide
+parent: quick-start
+previous: quick-start
+next: skills
 ---
-
 
 ## Keep the server available {#content}
 
 
-1. In Connections > Server availability, enable Start with Windows, or use the same setting in the tray menu.
+1. In Connections > Server availability, enable Start at login, or use the same setting in the tray menu.
 2. On the next Windows sign-in, CyAICodex starts in the background without opening the browser. Reopen it from the tray icon.
 3. To stop it, choose Quit and stop server in the tray. Clients lose access until the server starts again.
 
